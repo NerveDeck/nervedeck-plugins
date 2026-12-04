@@ -1,0 +1,14 @@
+plugin files #2775be
+action files files
+action terminal terminal
+action code code
+action save save
+action file-code file-code
+action toggle-left toggle-left
+key files files
+key terminal terminal
+key code code
+key save save
+key file-code file-code
+key toggle-left toggle-left
+key toggle-right toggle-right

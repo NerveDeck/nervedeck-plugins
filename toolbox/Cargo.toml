@@ -1,0 +1,11 @@
+[package]
+name = "toolbox"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk.workspace = true
+plugin-kit.workspace = true
+serde_json.workspace = true
+jiff = { version = "0.2.39", features = ["tzdb-bundle-platform"] }

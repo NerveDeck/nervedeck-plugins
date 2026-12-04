@@ -1,0 +1,22 @@
+{
+ "counter": {
+  "do": "add",
+  "name": "Counter",
+  "reset_to": "0",
+  "step": "1"
+ },
+ "counter-value-dial": {
+  "name": "Counter",
+  "step": "1"
+ },
+ "dice": {
+  "count": "1",
+  "sides": "6"
+ },
+ "pick": {
+  "no_repeat": true
+ },
+ "tally": {
+  "entry": "Tally"
+ }
+}

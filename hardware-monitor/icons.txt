@@ -1,0 +1,11 @@
+plugin gauge #2775be
+action gauge gauge
+action thermometer thermometer
+key gauge gauge
+key thermometer thermometer
+key triangle-alert triangle-alert
+key circle-help circle-help
+key cpu cpu
+key fan fan
+key memory-stick memory-stick
+key zap zap

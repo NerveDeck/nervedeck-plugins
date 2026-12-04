@@ -1,0 +1,11 @@
+[package]
+name = "vlc"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["secrets"] }
+plugin-kit = { workspace = true, features = ["secrets"] }
+ureq.workspace = true
+base64.workspace = true

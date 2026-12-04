@@ -1,0 +1,125 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.coding-agents",
+  "Name": "Coding Agents",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "See what your Claude Code and Codex sessions are doing (working, waiting for approval, your turn) and approve or deny Claude Code's requests from a key.",
+  "Category": "Coding Agents",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/coding-agents.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.coding-agents.approve",
+      "Name": "Approve",
+      "Tooltip": "Approve",
+      "Icon": "icons/actions/check",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/check"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.coding-agents.attention",
+      "Name": "Needs Me",
+      "Tooltip": "Needs Me",
+      "Icon": "icons/actions/bell",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/bell"
+        }
+      ],
+      "PropertyInspectorPath": "ui/attention.html"
+    },
+    {
+      "UUID": "com.nervedeck.coding-agents.claude-limits",
+      "Name": "Claude Limits",
+      "Tooltip": "Claude Limits",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "PropertyInspectorPath": "ui/claude-limits.html"
+    },
+    {
+      "UUID": "com.nervedeck.coding-agents.codex-limits",
+      "Name": "Codex Limits",
+      "Tooltip": "Codex Limits",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "PropertyInspectorPath": "ui/codex-limits.html"
+    },
+    {
+      "UUID": "com.nervedeck.coding-agents.deny",
+      "Name": "Deny",
+      "Tooltip": "Deny",
+      "Icon": "icons/actions/x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/x"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.coding-agents.status",
+      "Name": "Agent Status",
+      "Tooltip": "Agent Status",
+      "Icon": "icons/actions/bot",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/bot"
+        }
+      ],
+      "PropertyInspectorPath": "ui/status.html"
+    }
+  ],
+  "CodePathWin": "bin/coding-agents.exe",
+  "CodePathMac": "bin/coding-agents-mac",
+  "CodePathLinux": "bin/coding-agents-linux"
+}

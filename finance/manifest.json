@@ -1,0 +1,71 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.finance",
+  "Name": "Finance",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Crypto, stock, ETF, index and forex prices with change and sparkline: ticker keys, a watchlist wheel and a watchlist dial. No account needed.",
+  "Category": "Finance",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/finance.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.finance.ticker",
+      "Name": "Ticker",
+      "Tooltip": "Ticker",
+      "Icon": "icons/actions/chart-line",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/chart-line"
+        }
+      ],
+      "PropertyInspectorPath": "ui/ticker.html"
+    },
+    {
+      "UUID": "com.nervedeck.finance.watchlist-position-dial",
+      "Name": "Watchlist Position",
+      "Tooltip": "Watchlist Position",
+      "Icon": "icons/actions/list",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/list"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Watchlist Position"
+        }
+      },
+      "PropertyInspectorPath": "ui/watchlist-position-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/finance.exe",
+  "CodePathMac": "bin/finance-mac",
+  "CodePathLinux": "bin/finance-linux"
+}

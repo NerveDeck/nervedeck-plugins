@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>From</span><select name="mode" data-default="AllVoices"><option value="AllVoices" selected>All voices</option><option value="FreeVoices">Free voices</option><option value="FavoriteVoices">Favorite voices</option><option value="CustomVoices">Custom voices</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Client key (optional)</span><input type="password" data-secret="key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Only needed if Voicemod gave you your own Control API key.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

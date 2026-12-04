@@ -1,0 +1,21 @@
+{
+ "brightness-dial": {
+  "step": "5",
+  "target": "group:0"
+ },
+ "power": {
+  "target": "group:0"
+ },
+ "set-brightness": {
+  "target": "group:0",
+  "value": "50"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "target": "group:0"
+ },
+ "temperature-dial": {
+  "step": "100",
+  "target": "group:0"
+ }
+}

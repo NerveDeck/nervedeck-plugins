@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Send to</span><select name="port" data-source="outputs"></select></label>
+  <label class="row"><span>Channel</span><select name="channel" data-default="1"><option value="1" selected>Channel 1</option><option value="2">Channel 2</option><option value="3">Channel 3</option><option value="4">Channel 4</option><option value="5">Channel 5</option><option value="6">Channel 6</option><option value="7">Channel 7</option><option value="8">Channel 8</option><option value="9">Channel 9</option><option value="10">Channel 10</option><option value="11">Channel 11</option><option value="12">Channel 12</option><option value="13">Channel 13</option><option value="14">Channel 14</option><option value="15">Channel 15</option><option value="16">Channel 16</option></select></label>
+  <label class="row"><span>Controller (CC number)</span><input name="controller" value="1" placeholder="1"></label>
+  <label class="row"><span>Step</span><input name="step" value="1" placeholder="1"></label>
+  <label class="row"><span>Follow values from (optional)</span><select name="feedback" data-source="feedback" data-default="none"></select></label>
+  <p class="hint">Keep the key in step with this controller when it comes in on a port (a DAW or synth sending it back).</p>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>URL</span><input name="url" placeholder="https://api.example.com/status"></label>
+  <p class="hint">Called with GET. {date} and {time} work here; placeholders that read the screen don&#x27;t (nothing is pressed).</p>
+  <label class="row"><span>Value path</span><input name="path" placeholder="data.temperature"></label>
+  <p class="hint">Where the value sits in the JSON reply: names joined by dots, [0] for the first item of a list. Empty: the whole reply.</p>
+  <label class="row"><span>Title (optional)</span><input name="title" placeholder="Server"></label>
+  <label class="row"><span>Before the value (optional)</span><input name="prefix" placeholder="$"></label>
+  <label class="row"><span>After the value (optional)</span><input name="suffix" placeholder=" °C"></label>
+  <label class="row"><span>Refresh every</span><select name="every" data-default="30"><option value="5">5 seconds</option><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="900">15 minutes</option></select></label>
+  <label class="row"><span>Headers (optional)</span><textarea name="headers" placeholder="Accept: application/json
+X-Api-Key: …"></textarea></label>
+  <p class="hint">One Name: value per line. Keep tokens out of here: save them in Connection below and pick them under Token.</p>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+  <label class="row"><span>Token (optional)</span><select name="token" data-source="tokens"></select></label>
+  <p class="hint">A token saved in Connection below, sent as a header.</p>
+  <label class="row"><span>Send the token as</span><input name="token_header" value="Authorization: Bearer" placeholder="Authorization: Bearer"></label>
+  <p class="hint">The header name, a colon, and any text before the token (&quot;Authorization: Bearer&quot;, &quot;X-Api-Key:&quot;).</p>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Token 1 name (optional)</span><input name="TOKEN_1_NAME" data-global placeholder="GitHub"></label>
+  <label class="row"><span>Token 1</span><input type="password" data-secret="TOKEN_1" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Tokens are kept in this computer&#x27;s credential store, never in your layout. Leave all empty if your requests need none.</p>
+  <label class="row"><span>Token 2 name (optional)</span><input name="TOKEN_2_NAME" data-global></label>
+  <label class="row"><span>Token 2</span><input type="password" data-secret="TOKEN_2" placeholder="Leave empty to keep the saved one"></label>
+  <label class="row"><span>Token 3 name (optional)</span><input name="TOKEN_3_NAME" data-global></label>
+  <label class="row"><span>Token 3</span><input type="password" data-secret="TOKEN_3" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

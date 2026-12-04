@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Market</span><select name="market" data-default="crypto"><option value="crypto" selected>Crypto (CoinGecko)</option><option value="stock">Stock, ETF, index or forex (Yahoo Finance)</option></select></label>
+  <label class="row"><span>Symbol</span><input name="symbol" placeholder="BTC  ·  AAPL  ·  ^GSPC  ·  EURUSD=X"></label>
+  <p class="hint">Coins: a symbol (BTC) or CoinGecko id (bitcoin). Others: the Yahoo Finance symbol.</p>
+  <label class="row" data-show-if="market=crypto"><span>Currency for coins</span><input name="currency" value="usd" placeholder="usd"></label>
+  <p class="hint" data-show-if="market=crypto">Any currency CoinGecko quotes in: usd, eur, gbp, inr, jpy, btc… Stocks show their exchange&#x27;s currency.</p>
+  <label class="row"><span>Chart and change over</span><select name="span" data-default="day"><option value="day" selected>24 hours / today</option><option value="week">7 days / 5 trading days</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>CoinGecko Demo API key (optional)</span><input type="password" data-secret="coingecko_key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Not needed: prices work without a key. A free Demo key (coingecko.com ▸ Developer Dashboard) raises the rate limit for long watchlists. Kept in this computer&#x27;s credential store.</p>
+  <label class="row"><span>Finnhub API key (optional)</span><input type="password" data-secret="finnhub_key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Not needed: stock prices come from Yahoo Finance without a key. A free Finnhub key (finnhub.io) is used for stock prices whenever Yahoo can&#x27;t be reached (no chart then). Kept in this computer&#x27;s credential store.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

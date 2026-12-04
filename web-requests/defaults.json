@@ -1,0 +1,18 @@
+{
+ "request": {
+  "body_type": "json",
+  "method": "POST",
+  "show": "none",
+  "token_header": "Authorization: Bearer"
+ },
+ "toggle": {
+  "body_type": "json",
+  "off_method": "POST",
+  "on_method": "POST",
+  "token_header": "Authorization: Bearer"
+ },
+ "value": {
+  "every": "30",
+  "token_header": "Authorization: Bearer"
+ }
+}

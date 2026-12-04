@@ -1,0 +1,15 @@
+[package]
+name = "coding-agents"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk.workspace = true
+plugin-kit.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+base64.workspace = true
+ureq.workspace = true
+# Codex's config.toml, edited without losing the user's formatting and comments.
+toml_edit = "0.22"

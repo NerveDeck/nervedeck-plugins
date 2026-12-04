@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.hardware-monitor",
+  "Name": "Hardware Monitor",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Live CPU and GPU temperatures, fan speeds, power, GPU load and VRAM from your computer's sensors, on a key or a gauge.",
+  "Category": "Hardware Monitor",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/hardware-monitor.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.hardware-monitor.gauge",
+      "Name": "Sensor Gauge",
+      "Tooltip": "Sensor Gauge",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "PropertyInspectorPath": "ui/gauge.html"
+    },
+    {
+      "UUID": "com.nervedeck.hardware-monitor.pair",
+      "Name": "Two Sensors",
+      "Tooltip": "Two Sensors",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "PropertyInspectorPath": "ui/pair.html"
+    },
+    {
+      "UUID": "com.nervedeck.hardware-monitor.sensor",
+      "Name": "Sensor",
+      "Tooltip": "Sensor",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "PropertyInspectorPath": "ui/sensor.html"
+    }
+  ],
+  "CodePathWin": "bin/hardware-monitor.exe",
+  "CodePathMac": "bin/hardware-monitor-mac",
+  "CodePathLinux": "bin/hardware-monitor-linux"
+}

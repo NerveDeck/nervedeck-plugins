@@ -1,0 +1,8 @@
+plugin send #2775be
+action send send
+action toggle-right toggle-right
+action braces braces
+key send send
+key toggle-left toggle-left
+key toggle-right toggle-right
+key braces braces

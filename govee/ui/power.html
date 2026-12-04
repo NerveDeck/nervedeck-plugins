@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Device</span><select name="device" data-source="devices" data-default="__all__"></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Govee API key (optional)</span><input type="password" data-secret="api_key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Only for models without LAN Control, and for scenes. Get one in the Govee Home app ▸ Profile ▸ Settings ▸ Apply for API Key. Kept in this computer&#x27;s credential store.</p>
+  <label class="row"><span>Device addresses (optional)</span><input name="addresses" data-global placeholder="192.168.1.40"></label>
+  <p class="hint">Devices with LAN Control on are found automatically; type an address only for one that isn&#x27;t.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

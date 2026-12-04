@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Time zone</span><input name="zone" list="zone-list" value="__local__"></label>
+  <datalist id="zone-list" data-source="get-zones"><option value="__local__">This computer's time zone</option></datalist>
+  <label class="row"><span>Name</span><input name="name" placeholder="Tokyo"></label>
+  <label class="row"><span>Format</span><select name="format" data-default="24"><option value="24">24-hour</option><option value="12">12-hour</option></select></label>
+  <label class="row"><span>Date</span><input type="checkbox" name="date"></label>
+</body>
+</html>

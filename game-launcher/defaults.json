@@ -1,0 +1,12 @@
+{
+ "close": {
+  "force": "5",
+  "game": "__running__"
+ },
+ "launch": {
+  "show_name": true
+ },
+ "open-page": {
+  "page": "steam-library"
+ }
+}

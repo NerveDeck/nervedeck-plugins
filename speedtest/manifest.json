@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.speedtest",
+  "Name": "Speed Test",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Test your internet speed from a key (Cloudflare's speed test servers) and watch the latency to any host.",
+  "Category": "Speed Test",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/speedtest.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.speedtest.latency",
+      "Name": "Latency",
+      "Tooltip": "Latency",
+      "Icon": "icons/actions/activity",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/activity"
+        }
+      ],
+      "PropertyInspectorPath": "ui/latency.html"
+    },
+    {
+      "UUID": "com.nervedeck.speedtest.speed-test",
+      "Name": "Speed Test",
+      "Tooltip": "Speed Test",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "PropertyInspectorPath": "ui/speed-test.html"
+    }
+  ],
+  "CodePathWin": "bin/speedtest.exe",
+  "CodePathMac": "bin/speedtest-mac",
+  "CodePathLinux": "bin/speedtest-linux"
+}

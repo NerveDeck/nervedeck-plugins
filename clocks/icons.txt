@@ -1,0 +1,16 @@
+plugin clock #2775be
+action clock clock
+action globe globe
+action timer timer
+action skip-forward skip-forward
+action timer-reset timer-reset
+key clock clock
+key globe globe
+key timer timer
+key skip-forward skip-forward
+key timer-reset timer-reset
+key timer-off timer-off
+key bell-ring bell-ring
+key coffee coffee
+key moon moon
+key sun sun

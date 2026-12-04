@@ -1,0 +1,223 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.voicemod",
+  "Name": "Voicemod",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Voicemod voices, voice changer, hear myself, background effects, mic mute and soundboard.",
+  "Category": "Voicemod",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/voicemod.exe",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.voicemod.background-effects",
+      "Name": "Background Effects",
+      "Tooltip": "Background Effects",
+      "Icon": "icons/actions/sparkles",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Effects Off"
+        },
+        {
+          "Image": "icons/keys/sparkles",
+          "Name": "Effects On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.bleep",
+      "Name": "Bleep",
+      "Tooltip": "Bleep",
+      "Icon": "icons/actions/message-square-off",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/message-square-off",
+          "Name": "Bleep"
+        },
+        {
+          "Image": "icons/keys/megaphone",
+          "Name": "Bleeping"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.hear-myself",
+      "Name": "Hear Myself",
+      "Tooltip": "Hear Myself",
+      "Icon": "icons/actions/ear",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/ear-off",
+          "Name": "Not Hearing"
+        },
+        {
+          "Image": "icons/keys/ear",
+          "Name": "Hearing Myself"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.mute-mic",
+      "Name": "Mute Microphone",
+      "Tooltip": "Mute Microphone",
+      "Icon": "icons/actions/mic",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/mic",
+          "Name": "Mic On"
+        },
+        {
+          "Image": "icons/keys/mic-off",
+          "Name": "Mic Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.mute-sounds-for-me",
+      "Name": "Mute Sounds for Me",
+      "Tooltip": "Mute Sounds for Me",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "I Hear Sounds"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Sounds Muted for Me"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.play-sound",
+      "Name": "Play Sound",
+      "Tooltip": "Play Sound",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "PropertyInspectorPath": "ui/play-sound.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.random-voice",
+      "Name": "Random Voice",
+      "Tooltip": "Random Voice",
+      "Icon": "icons/actions/shuffle",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/shuffle"
+        }
+      ],
+      "PropertyInspectorPath": "ui/random-voice.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.stop-sounds",
+      "Name": "Stop All Sounds",
+      "Tooltip": "Stop All Sounds",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.voice",
+      "Name": "Select Voice",
+      "Tooltip": "Select Voice",
+      "Icon": "icons/actions/user-round",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/user-round",
+          "Name": "Not Selected"
+        },
+        {
+          "Image": "icons/keys/circle-check",
+          "Name": "Selected"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/voice.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemod.voice-changer",
+      "Name": "Voice Changer",
+      "Tooltip": "Voice Changer",
+      "Icon": "icons/actions/audio-waveform",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/audio-lines",
+          "Name": "Voice Changer Off"
+        },
+        {
+          "Image": "icons/keys/audio-waveform",
+          "Name": "Voice Changer On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    }
+  ],
+  "CodePathWin": "bin/voicemod.exe",
+  "CodePathMac": "bin/voicemod-mac"
+}

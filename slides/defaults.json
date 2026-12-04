@@ -1,0 +1,27 @@
+{
+ "black": {
+  "app": "auto"
+ },
+ "counter": {
+  "app": "auto"
+ },
+ "end": {
+  "app": "auto"
+ },
+ "goto": {
+  "app": "auto",
+  "slide": "1"
+ },
+ "next": {
+  "app": "auto"
+ },
+ "previous": {
+  "app": "auto"
+ },
+ "start": {
+  "app": "auto"
+ },
+ "white": {
+  "app": "auto"
+ }
+}

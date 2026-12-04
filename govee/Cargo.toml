@@ -1,0 +1,13 @@
+[package]
+name = "govee"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["secrets"] }
+plugin-kit = { workspace = true, features = ["secrets"] }
+ureq.workspace = true
+serde_json.workspace = true
+# SO_REUSEADDR on the LAN API's reply port (4002), which Govee's own desktop app may hold too.
+socket2 = "0.5"

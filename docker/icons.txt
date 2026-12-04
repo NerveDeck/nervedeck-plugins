@@ -1,0 +1,16 @@
+plugin container #2775be
+action container container
+action layers layers
+action rotate-cw rotate-cw
+action boxes boxes
+action play play
+action activity activity
+action square square
+key square square
+key play play
+key rotate-cw rotate-cw
+key boxes boxes
+key activity activity
+key heart-crack heart-crack
+key circle-check circle-check
+key circle-stop circle-stop

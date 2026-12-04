@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Light, room or zone</span><select name="target" data-source="targets" data-default="group:0"></select></label>
+  <label class="row"><span>Brightness (%)</span><input name="value" value="50" placeholder="50"></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Bridge address (optional)</span><input name="bridge" data-global placeholder="192.168.1.30"></label>
+  <p class="hint">Press Pair bridge, then the round link button on your Hue Bridge within 30 seconds.</p>
+  <button type="button" data-send="pair">Pair bridge</button>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

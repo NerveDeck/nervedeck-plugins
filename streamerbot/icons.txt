@@ -1,0 +1,7 @@
+plugin zap #2775be
+action zap zap
+action variable variable
+action play play
+key zap zap
+key variable variable
+key play play

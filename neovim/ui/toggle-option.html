@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Neovim</span><input name="server" list="server-list" value="__auto__" placeholder="Newest Neovim, or an address (--listen)"></label>
+  <datalist id="server-list" data-source="servers"></datalist>
+  <label class="row"><span>Option</span><select name="option" data-default="wrap"><option value="wrap" selected>Wrap lines (wrap)</option><option value="relativenumber">Relative numbers (relativenumber)</option><option value="number">Line numbers (number)</option><option value="spell">Spell checking (spell)</option><option value="list">Show whitespace (list)</option><option value="cursorline">Cursor line (cursorline)</option><option value="hlsearch">Highlight search (hlsearch)</option><option value="ignorecase">Ignore case (ignorecase)</option><option value="expandtab">Expand tabs (expandtab)</option><option value="custom">Other option…</option></select></label>
+  <label class="row" data-show-if="option=custom"><span>Option name</span><input name="custom" placeholder="cursorcolumn"></label>
+</body>
+</html>

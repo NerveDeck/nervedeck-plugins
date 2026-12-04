@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.toolbox",
+  "Name": "Toolbox",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Counters on a key or a dial (kept across restarts), dice, a coin flip, a random pick from your own list and a tally that writes each press to a file.",
+  "Category": "Toolbox",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/toolbox.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.toolbox.coin",
+      "Name": "Flip a Coin",
+      "Tooltip": "Flip a Coin",
+      "Icon": "icons/actions/coins",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/coins"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.toolbox.counter",
+      "Name": "Counter",
+      "Tooltip": "Counter",
+      "Icon": "icons/actions/hash",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/hash"
+        }
+      ],
+      "PropertyInspectorPath": "ui/counter.html"
+    },
+    {
+      "UUID": "com.nervedeck.toolbox.counter-value-dial",
+      "Name": "Counter Value",
+      "Tooltip": "Counter Value",
+      "Icon": "icons/actions/hash",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/hash"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Counter Value"
+        }
+      },
+      "PropertyInspectorPath": "ui/counter-value-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.toolbox.dice",
+      "Name": "Roll Dice",
+      "Tooltip": "Roll Dice",
+      "Icon": "icons/actions/dices",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/dices"
+        }
+      ],
+      "PropertyInspectorPath": "ui/dice.html"
+    },
+    {
+      "UUID": "com.nervedeck.toolbox.pick",
+      "Name": "Random Pick",
+      "Tooltip": "Random Pick",
+      "Icon": "icons/actions/shuffle",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/shuffle"
+        }
+      ],
+      "PropertyInspectorPath": "ui/pick.html"
+    },
+    {
+      "UUID": "com.nervedeck.toolbox.tally",
+      "Name": "Tally to File",
+      "Tooltip": "Tally to File",
+      "Icon": "icons/actions/notebook-pen",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/notebook-pen"
+        }
+      ],
+      "PropertyInspectorPath": "ui/tally.html"
+    }
+  ],
+  "CodePathWin": "bin/toolbox.exe",
+  "CodePathMac": "bin/toolbox-mac",
+  "CodePathLinux": "bin/toolbox-linux"
+}

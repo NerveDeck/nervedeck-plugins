@@ -1,0 +1,13 @@
+plugin gauge #2775be
+action gauge gauge
+action speech speech
+action square square
+action user-round user-round
+action volume-2 volume-2
+key gauge gauge
+key speech speech
+key volume-x volume-x
+key square square
+key user-round user-round
+key user-round-check user-round-check
+key volume-2 volume-2

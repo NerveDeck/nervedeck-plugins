@@ -1,0 +1,1009 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.linux-tools",
+  "Name": "Linux Tools",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Window management, workspaces, per-app volume, audio devices and system actions for GNOME and KDE Plasma.",
+  "Category": "Linux Tools",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/linux-tools.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.linux-tools.app-launcher",
+      "Name": "Applications",
+      "Tooltip": "Applications",
+      "Icon": "icons/actions/layout-dashboard",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/layout-dashboard"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.app-volume-dial",
+      "Name": "App Volume",
+      "Tooltip": "App Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "App Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/app-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.app-volume-down",
+      "Name": "App Volume Down",
+      "Tooltip": "App Volume Down",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "PropertyInspectorPath": "ui/app-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.app-volume-up",
+      "Name": "App Volume Up",
+      "Tooltip": "App Volume Up",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "PropertyInspectorPath": "ui/app-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.brightness-dial",
+      "Name": "Display Brightness",
+      "Tooltip": "Display Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Display Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.center-window",
+      "Name": "Center Window",
+      "Tooltip": "Center Window",
+      "Icon": "icons/actions/focus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/focus"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.close-window",
+      "Name": "Close Window",
+      "Tooltip": "Close Window",
+      "Icon": "icons/actions/x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/x"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.custom-position",
+      "Name": "Custom Position",
+      "Tooltip": "Custom Position",
+      "Icon": "icons/actions/move",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move"
+        }
+      ],
+      "PropertyInspectorPath": "ui/custom-position.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.desktop-close",
+      "Name": "Close Desktop",
+      "Tooltip": "Close Desktop",
+      "Icon": "icons/actions/copy-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/copy-x"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.desktop-new",
+      "Name": "New Desktop",
+      "Tooltip": "New Desktop",
+      "Icon": "icons/actions/copy-plus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/copy-plus"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.desktop-next",
+      "Name": "Next Desktop",
+      "Tooltip": "Next Desktop",
+      "Icon": "icons/actions/chevrons-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/chevrons-right"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.desktop-previous",
+      "Name": "Previous Desktop",
+      "Tooltip": "Previous Desktop",
+      "Icon": "icons/actions/chevrons-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/chevrons-left"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.device-mute",
+      "Name": "Mute Device",
+      "Tooltip": "Mute Device",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "On"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/device-mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.device-volume-dial",
+      "Name": "Device Volume",
+      "Tooltip": "Device Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Device Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/device-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.emoji-panel",
+      "Name": "Emoji Picker (Plasma)",
+      "Tooltip": "Emoji Picker (Plasma)",
+      "Icon": "icons/actions/smile",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/smile"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.file-manager",
+      "Name": "Files",
+      "Tooltip": "Files",
+      "Icon": "icons/actions/folder-open",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/folder-open"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.fill-display",
+      "Name": "Fill Display",
+      "Tooltip": "Fill Display",
+      "Icon": "icons/actions/fullscreen",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/fullscreen"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.lock-screen",
+      "Name": "Lock Screen",
+      "Tooltip": "Lock Screen",
+      "Icon": "icons/actions/lock",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/lock"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.maximize",
+      "Name": "Maximize",
+      "Tooltip": "Maximize",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.minimize",
+      "Name": "Minimize",
+      "Tooltip": "Minimize",
+      "Icon": "icons/actions/minus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/minus"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-app-window",
+      "Name": "Move App Window",
+      "Tooltip": "Move App Window",
+      "Icon": "icons/actions/app-window",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/app-window"
+        }
+      ],
+      "PropertyInspectorPath": "ui/move-app-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-bottom-half",
+      "Name": "Move Bottom Half",
+      "Tooltip": "Move Bottom Half",
+      "Icon": "icons/actions/panel-bottom",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-bottom"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-bottom-left",
+      "Name": "Move Bottom Left",
+      "Tooltip": "Move Bottom Left",
+      "Icon": "icons/actions/move-down-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-down-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-bottom-right",
+      "Name": "Move Bottom Right",
+      "Tooltip": "Move Bottom Right",
+      "Icon": "icons/actions/move-down-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-down-right"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-center-third",
+      "Name": "Move Center Third",
+      "Tooltip": "Move Center Third",
+      "Icon": "icons/actions/focus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/focus"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-left-half",
+      "Name": "Move Left Half",
+      "Tooltip": "Move Left Half",
+      "Icon": "icons/actions/panel-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-left-third",
+      "Name": "Move Left Third",
+      "Tooltip": "Move Left Third",
+      "Icon": "icons/actions/panel-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-next-monitor",
+      "Name": "Move to Next Monitor",
+      "Tooltip": "Move to Next Monitor",
+      "Icon": "icons/actions/monitor-up",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/monitor-up"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-right-half",
+      "Name": "Move Right Half",
+      "Tooltip": "Move Right Half",
+      "Icon": "icons/actions/panel-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-right"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-right-third",
+      "Name": "Move Right Third",
+      "Tooltip": "Move Right Third",
+      "Icon": "icons/actions/panel-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-right"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-top-half",
+      "Name": "Move Top Half",
+      "Tooltip": "Move Top Half",
+      "Icon": "icons/actions/panel-top",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/panel-top"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-top-left",
+      "Name": "Move Top Left",
+      "Tooltip": "Move Top Left",
+      "Icon": "icons/actions/move-up-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-up-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.move-top-right",
+      "Name": "Move Top Right",
+      "Tooltip": "Move Top Right",
+      "Icon": "icons/actions/move-up-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-up-right"
+        }
+      ],
+      "PropertyInspectorPath": "ui/center-window.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.open-settings",
+      "Name": "System Settings",
+      "Tooltip": "System Settings",
+      "Icon": "icons/actions/settings",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/settings"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.overview",
+      "Name": "Overview",
+      "Tooltip": "Overview",
+      "Icon": "icons/actions/layout-grid",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/layout-grid"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.ping",
+      "Name": "Ping",
+      "Tooltip": "Ping",
+      "Icon": "icons/actions/activity",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/activity"
+        }
+      ],
+      "PropertyInspectorPath": "ui/ping.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.power-profile",
+      "Name": "Power Profile",
+      "Tooltip": "Power Profile",
+      "Icon": "icons/actions/battery-charging",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/battery",
+          "Name": "Not Active"
+        },
+        {
+          "Image": "icons/keys/battery-charging",
+          "Name": "Active"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/power-profile.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.present-windows",
+      "Name": "Present Windows",
+      "Tooltip": "Present Windows",
+      "Icon": "icons/actions/app-window",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/app-window"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.push-to-talk",
+      "Name": "Push to Talk",
+      "Tooltip": "Push to Talk",
+      "Icon": "icons/actions/mic-off",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/mic-off",
+          "Name": "Mic Muted"
+        },
+        {
+          "Image": "icons/keys/mic",
+          "Name": "Talking"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.radio-toggle",
+      "Name": "Wi-Fi / Bluetooth",
+      "Tooltip": "Wi-Fi / Bluetooth",
+      "Icon": "icons/actions/wifi",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/toggle-left",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/toggle-right",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/radio-toggle.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.restore",
+      "Name": "Restore",
+      "Tooltip": "Restore",
+      "Icon": "icons/actions/copy",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/copy"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.screen-snip",
+      "Name": "Screenshot",
+      "Tooltip": "Screenshot",
+      "Icon": "icons/actions/scissors",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/scissors"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.search",
+      "Name": "Search",
+      "Tooltip": "Search",
+      "Icon": "icons/actions/search",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/search"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.send-to-back",
+      "Name": "Send to Back",
+      "Tooltip": "Send to Back",
+      "Icon": "icons/actions/send-to-back",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/send-to-back"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.set-app-volume",
+      "Name": "Set App Volume",
+      "Tooltip": "Set App Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-app-volume.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.set-audio-device",
+      "Name": "Set Audio Device",
+      "Tooltip": "Set Audio Device",
+      "Icon": "icons/actions/speaker",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/speaker",
+          "Name": "Not Selected"
+        },
+        {
+          "Image": "icons/keys/circle-check",
+          "Name": "Selected"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/set-audio-device.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.set-brightness",
+      "Name": "Set Display Brightness",
+      "Tooltip": "Set Display Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-brightness.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.set-opacity",
+      "Name": "Set Opacity (Plasma)",
+      "Tooltip": "Set Opacity (Plasma)",
+      "Icon": "icons/actions/droplet",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/droplet"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-opacity.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.show-desktop",
+      "Name": "Show Desktop (Plasma)",
+      "Tooltip": "Show Desktop (Plasma)",
+      "Icon": "icons/actions/monitor",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/monitor"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.sleep-display",
+      "Name": "Turn Off Display (Plasma)",
+      "Tooltip": "Turn Off Display (Plasma)",
+      "Icon": "icons/actions/moon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/moon"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.system-monitor",
+      "Name": "System Monitor",
+      "Tooltip": "System Monitor",
+      "Icon": "icons/actions/activity",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/activity"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.system-stats",
+      "Name": "System Stats",
+      "Tooltip": "System Stats",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "PropertyInspectorPath": "ui/system-stats.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.text-snippet",
+      "Name": "Text Snippet",
+      "Tooltip": "Text Snippet",
+      "Icon": "icons/actions/text-cursor-input",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/text-cursor-input"
+        }
+      ],
+      "PropertyInspectorPath": "ui/text-snippet.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-always-on-top",
+      "Name": "Always on Top",
+      "Tooltip": "Always on Top",
+      "Icon": "icons/actions/pin",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Normal"
+        },
+        {
+          "Image": "icons/keys/pin",
+          "Name": "Always on Top"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-app-mute",
+      "Name": "Mute App",
+      "Tooltip": "Mute App",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Unmuted"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/toggle-app-mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-audio-device",
+      "Name": "Toggle Audio Device",
+      "Tooltip": "Toggle Audio Device",
+      "Icon": "icons/actions/arrow-left-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/headphones",
+          "Name": "Device A"
+        },
+        {
+          "Image": "icons/keys/speaker",
+          "Name": "Device B"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/toggle-audio-device.html"
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-borderless",
+      "Name": "Toggle Borderless (Plasma)",
+      "Tooltip": "Toggle Borderless (Plasma)",
+      "Icon": "icons/actions/square-dashed",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Bordered"
+        },
+        {
+          "Image": "icons/keys/square-dashed",
+          "Name": "Borderless"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-fullscreen",
+      "Name": "Full Screen",
+      "Tooltip": "Full Screen",
+      "Icon": "icons/actions/fullscreen",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/minimize-2",
+          "Name": "Windowed"
+        },
+        {
+          "Image": "icons/keys/fullscreen",
+          "Name": "Full Screen"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-max-restore",
+      "Name": "Maximize / Restore",
+      "Tooltip": "Maximize / Restore",
+      "Icon": "icons/actions/maximize-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/minimize-2",
+          "Name": "Windowed"
+        },
+        {
+          "Image": "icons/keys/maximize-2",
+          "Name": "Maximized"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-mic-mute",
+      "Name": "Mute Microphone",
+      "Tooltip": "Mute Microphone",
+      "Icon": "icons/actions/mic",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/mic",
+          "Name": "Mic On"
+        },
+        {
+          "Image": "icons/keys/mic-off",
+          "Name": "Mic Muted"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.linux-tools.toggle-transparency",
+      "Name": "Toggle Transparency (Plasma)",
+      "Tooltip": "Toggle Transparency (Plasma)",
+      "Icon": "icons/actions/blend",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Opaque"
+        },
+        {
+          "Image": "icons/keys/square-dashed",
+          "Name": "Transparent"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/toggle-transparency.html"
+    }
+  ],
+  "CodePathLinux": "bin/linux-tools-linux"
+}

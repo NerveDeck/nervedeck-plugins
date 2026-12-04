@@ -1,0 +1,537 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.usb-camera",
+  "Name": "USB Camera",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Webcam controls: brightness, contrast, white balance, exposure, focus, zoom, pan and tilt, for every control the camera supports.",
+  "Category": "USB Camera",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/usb-camera.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.usb-camera.auto-exposure",
+      "Name": "Auto Exposure",
+      "Tooltip": "Auto Exposure",
+      "Icon": "icons/actions/video",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/video-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/video",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/auto-exposure.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.auto-hue",
+      "Name": "Auto Hue",
+      "Tooltip": "Auto Hue",
+      "Icon": "icons/actions/video",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/video-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/video",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/auto-exposure.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.auto-white-balance",
+      "Name": "Auto White Balance",
+      "Tooltip": "Auto White Balance",
+      "Icon": "icons/actions/video",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/video-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/video",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/auto-exposure.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.autofocus",
+      "Name": "Autofocus",
+      "Tooltip": "Autofocus",
+      "Icon": "icons/actions/video",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/video-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/video",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/auto-exposure.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.backlight-dial",
+      "Name": "Backlight Compensation",
+      "Tooltip": "Backlight Compensation",
+      "Icon": "icons/actions/sun-medium",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun-medium"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Backlight Compensation"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.contrast-dial",
+      "Name": "Contrast",
+      "Tooltip": "Contrast",
+      "Icon": "icons/actions/contrast",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/contrast"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Contrast"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.control-dial",
+      "Name": "Camera Control",
+      "Tooltip": "Camera Control",
+      "Icon": "icons/actions/sliders-horizontal",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-horizontal"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Camera Control"
+        }
+      },
+      "PropertyInspectorPath": "ui/control-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.exposure-dial",
+      "Name": "Exposure",
+      "Tooltip": "Exposure",
+      "Icon": "icons/actions/aperture",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/aperture"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Exposure"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.focus-dial",
+      "Name": "Focus",
+      "Tooltip": "Focus",
+      "Icon": "icons/actions/focus",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/focus"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Focus"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.gain-dial",
+      "Name": "Gain",
+      "Tooltip": "Gain",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Gain"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.gamma-dial",
+      "Name": "Gamma",
+      "Tooltip": "Gamma",
+      "Icon": "icons/actions/sun-dim",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun-dim"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Gamma"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.hue-dial",
+      "Name": "Hue",
+      "Tooltip": "Hue",
+      "Icon": "icons/actions/palette",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/palette"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Hue"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.iris-dial",
+      "Name": "Iris",
+      "Tooltip": "Iris",
+      "Icon": "icons/actions/circle-dot",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle-dot"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Iris"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.option",
+      "Name": "Camera Option",
+      "Tooltip": "Camera Option",
+      "Icon": "icons/actions/list",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/list"
+        }
+      ],
+      "PropertyInspectorPath": "ui/option.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.pan-dial",
+      "Name": "Pan",
+      "Tooltip": "Pan",
+      "Icon": "icons/actions/move-horizontal",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-horizontal"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Pan"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.reset",
+      "Name": "Reset Camera Control",
+      "Tooltip": "Reset Camera Control",
+      "Icon": "icons/actions/rotate-ccw",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rotate-ccw"
+        }
+      ],
+      "PropertyInspectorPath": "ui/reset.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.roll-dial",
+      "Name": "Roll",
+      "Tooltip": "Roll",
+      "Icon": "icons/actions/rotate-cw",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rotate-cw"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Roll"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.saturation-dial",
+      "Name": "Saturation",
+      "Tooltip": "Saturation",
+      "Icon": "icons/actions/droplet",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/droplet"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Saturation"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.set",
+      "Name": "Set Camera Control",
+      "Tooltip": "Set Camera Control",
+      "Icon": "icons/actions/sliders-horizontal",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-horizontal"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.sharpness-dial",
+      "Name": "Sharpness",
+      "Tooltip": "Sharpness",
+      "Icon": "icons/actions/triangle",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/triangle"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Sharpness"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.switch",
+      "Name": "Camera Switch",
+      "Tooltip": "Camera Switch",
+      "Icon": "icons/actions/toggle-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/toggle-left",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/toggle-right",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/switch.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.tilt-dial",
+      "Name": "Tilt",
+      "Tooltip": "Tilt",
+      "Icon": "icons/actions/move-vertical",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/move-vertical"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Tilt"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.white-balance-dial",
+      "Name": "White Balance",
+      "Tooltip": "White Balance",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "White Balance"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.usb-camera.zoom-dial",
+      "Name": "Zoom",
+      "Tooltip": "Zoom",
+      "Icon": "icons/actions/zoom-in",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/zoom-in"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Zoom"
+        }
+      },
+      "PropertyInspectorPath": "ui/backlight-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/usb-camera.exe",
+  "CodePathLinux": "bin/usb-camera-linux"
+}

@@ -1,0 +1,97 @@
+{
+ "auto-exposure": {
+  "camera": "__first__"
+ },
+ "auto-hue": {
+  "camera": "__first__"
+ },
+ "auto-white-balance": {
+  "camera": "__first__"
+ },
+ "autofocus": {
+  "camera": "__first__"
+ },
+ "backlight-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "brightness-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "contrast-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "control-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "exposure-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "focus-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "gain-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "gamma-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "hue-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "iris-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "option": {
+  "camera": "__first__",
+  "direction": "next"
+ },
+ "pan-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "reset": {
+  "camera": "__first__",
+  "control": ""
+ },
+ "roll-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "saturation-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "set": {
+  "camera": "__first__",
+  "value": "50"
+ },
+ "sharpness-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "switch": {
+  "camera": "__first__"
+ },
+ "tilt-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "white-balance-dial": {
+  "camera": "__first__",
+  "step": "5"
+ },
+ "zoom-dial": {
+  "camera": "__first__",
+  "step": "5"
+ }
+}

@@ -1,0 +1,12 @@
+plugin battery #2775be
+action battery battery
+action sun sun
+action lightbulb lightbulb
+action palette palette
+action thermometer thermometer
+key battery battery
+key sun sun
+key lightbulb-off lightbulb-off
+key lightbulb lightbulb
+key palette palette
+key thermometer thermometer

@@ -1,0 +1,255 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.ytmusic",
+  "Name": "YouTube Music Desktop",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Control the YouTube Music Desktop App: playback, likes, volume, queue and playlists.",
+  "Category": "YouTube Music Desktop",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/ytmusic.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.ytmusic.dislike",
+      "Name": "Dislike",
+      "Tooltip": "Dislike",
+      "Icon": "icons/actions/thumbs-down",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thumbs-down",
+          "Name": "Not disliked"
+        },
+        {
+          "Image": "icons/keys/thumbs-down",
+          "Name": "Disliked"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.like",
+      "Name": "Like",
+      "Tooltip": "Like",
+      "Icon": "icons/actions/thumbs-up",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thumbs-up",
+          "Name": "Not liked"
+        },
+        {
+          "Image": "icons/keys/heart",
+          "Name": "Liked"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.mute",
+      "Name": "Mute",
+      "Tooltip": "Mute",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Sound on"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.next",
+      "Name": "Next",
+      "Tooltip": "Next",
+      "Icon": "icons/actions/skip-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-forward"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.now-playing",
+      "Name": "Now Playing",
+      "Tooltip": "Now Playing",
+      "Icon": "icons/actions/music",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/music"
+        }
+      ],
+      "PropertyInspectorPath": "ui/now-playing.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.play-pause",
+      "Name": "Play / Pause",
+      "Tooltip": "Play / Pause",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play",
+          "Name": "Paused"
+        },
+        {
+          "Image": "icons/keys/pause",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.play-playlist",
+      "Name": "Play Playlist",
+      "Tooltip": "Play Playlist",
+      "Icon": "icons/actions/list-music",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/list-music"
+        }
+      ],
+      "PropertyInspectorPath": "ui/play-playlist.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.previous",
+      "Name": "Previous",
+      "Tooltip": "Previous",
+      "Icon": "icons/actions/skip-back",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-back"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.repeat",
+      "Name": "Repeat",
+      "Tooltip": "Repeat",
+      "Icon": "icons/actions/repeat",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Repeat off"
+        },
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Repeat all"
+        },
+        {
+          "Image": "icons/keys/repeat-1",
+          "Name": "Repeat one"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.seek",
+      "Name": "Seek",
+      "Tooltip": "Seek",
+      "Icon": "icons/actions/fast-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/fast-forward"
+        }
+      ],
+      "PropertyInspectorPath": "ui/seek.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.shuffle",
+      "Name": "Shuffle",
+      "Tooltip": "Shuffle",
+      "Icon": "icons/actions/shuffle",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/shuffle"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.ytmusic.volume-dial",
+      "Name": "Volume",
+      "Tooltip": "Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/volume-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/ytmusic.exe",
+  "CodePathMac": "bin/ytmusic-mac",
+  "CodePathLinux": "bin/ytmusic-linux"
+}

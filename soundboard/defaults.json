@@ -1,0 +1,20 @@
+{
+ "hold": {
+  "loop": true,
+  "output": "default",
+  "output2": "",
+  "volume": "100"
+ },
+ "master-volume-dial": {
+  "step": "5"
+ },
+ "play": {
+  "mode": "restart",
+  "output": "default",
+  "output2": "",
+  "volume": "100"
+ },
+ "soundpad-play": {
+  "lines": "both"
+ }
+}

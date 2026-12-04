@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.clocks",
+  "Name": "Clocks",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Clocks for any time zone, a countdown timer, a Pomodoro timer and a stopwatch.",
+  "Category": "Clocks",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/clocks.exe",
+  "CodePathWin": "bin/clocks.exe",
+  "CodePathMac": "bin/clocks-mac",
+  "CodePathLinux": "bin/clocks-linux",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.clocks.clock",
+      "Name": "Clock",
+      "Tooltip": "The time in any time zone.",
+      "Icon": "icons/actions/clock",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/clock",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "PropertyInspectorPath": "ui/clock.html"
+    },
+    {
+      "UUID": "com.nervedeck.clocks.timer",
+      "Name": "Countdown Timer",
+      "Tooltip": "Press to start or pause a countdown.",
+      "Icon": "icons/actions/timer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/timer",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "PropertyInspectorPath": "ui/timer.html"
+    },
+    {
+      "UUID": "com.nervedeck.clocks.pomodoro",
+      "Name": "Pomodoro",
+      "Tooltip": "Work and break phases.",
+      "Icon": "icons/actions/timer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/timer",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "PropertyInspectorPath": "ui/pomodoro.html"
+    },
+    {
+      "UUID": "com.nervedeck.clocks.pomodoro-control",
+      "Name": "Pomodoro Skip / Reset",
+      "Tooltip": "Skip or reset a Pomodoro.",
+      "Icon": "icons/actions/skip-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-forward",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "PropertyInspectorPath": "ui/pomodoro-control.html"
+    },
+    {
+      "UUID": "com.nervedeck.clocks.stopwatch",
+      "Name": "Stopwatch",
+      "Tooltip": "Press to start, stop and reset.",
+      "Icon": "icons/actions/timer-reset",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/timer-reset",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+plugin circle-x #2775be
+action circle-x circle-x
+action gamepad-2 gamepad-2
+action library library
+key circle-x circle-x
+key gamepad-2 gamepad-2
+key library library

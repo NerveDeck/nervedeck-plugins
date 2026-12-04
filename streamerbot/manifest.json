@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.streamerbot",
+  "Name": "Streamer.bot",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Run Streamer.bot actions and code triggers, a wheel of an action group, and show global variables. Streamer.bot reaches Twitch, YouTube, Kick, OBS and more.",
+  "Category": "Streamer.bot",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/streamerbot.exe",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.streamerbot.code-trigger",
+      "Name": "Run Code Trigger",
+      "Tooltip": "Run Code Trigger",
+      "Icon": "icons/actions/zap",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/zap"
+        }
+      ],
+      "PropertyInspectorPath": "ui/code-trigger.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamerbot.global",
+      "Name": "Global Variable",
+      "Tooltip": "Global Variable",
+      "Icon": "icons/actions/variable",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/variable"
+        }
+      ],
+      "PropertyInspectorPath": "ui/global.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamerbot.run-action",
+      "Name": "Run Action",
+      "Tooltip": "Run Action",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "PropertyInspectorPath": "ui/run-action.html"
+    }
+  ],
+  "CodePathWin": "bin/streamerbot.exe"
+}

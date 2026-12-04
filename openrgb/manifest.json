@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.openrgb",
+  "Name": "OpenRGB",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "RGB lighting through OpenRGB: load profiles, set a colour on every device or one, and a brightness dial.",
+  "Category": "OpenRGB",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/openrgb.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.openrgb.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.openrgb.profile",
+      "Name": "Load Profile",
+      "Tooltip": "Load Profile",
+      "Icon": "icons/actions/bookmark",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/bookmark"
+        }
+      ],
+      "PropertyInspectorPath": "ui/profile.html"
+    },
+    {
+      "UUID": "com.nervedeck.openrgb.set-color",
+      "Name": "Set Color",
+      "Tooltip": "Set Color",
+      "Icon": "icons/actions/paintbrush",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/paintbrush"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-color.html"
+    }
+  ],
+  "CodePathWin": "bin/openrgb.exe",
+  "CodePathMac": "bin/openrgb-mac",
+  "CodePathLinux": "bin/openrgb-linux"
+}

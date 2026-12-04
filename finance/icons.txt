@@ -1,0 +1,9 @@
+plugin chart-line #2775be
+action chart-line chart-line
+action list list
+key chart-line chart-line
+key list list
+key trending-up trending-up
+key trending-down trending-down
+key minus minus
+key circle-alert circle-alert

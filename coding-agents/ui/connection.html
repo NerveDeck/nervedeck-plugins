@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Connect Claude Code (adds NerveDeck&#x27;s hooks to ~/.claude/settings.json)</span><input type="checkbox" name="claude" data-global checked></label>
+  <label class="row"><span>Connect Codex (sets notify in ~/.codex/config.toml)</span><input type="checkbox" name="codex" data-global checked></label>
+  <label class="row"><span>Show Claude&#x27;s plan limits (adds NerveDeck&#x27;s status line to ~/.claude/settings.json; your own status line keeps working)</span><input type="checkbox" name="limits" data-global checked></label>
+  <label class="row"><span>Approve or Deny keys: wait for a press for up to</span><select name="approval_wait" data-global data-default="30"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="0">Don&#x27;t wait (answer in the terminal)</option></select></label>
+  <p class="hint">Only while an Approve or Deny key is placed. Claude Code shows its own prompt when the time is up.</p>
+  <p class="hint">Press Connect to add NerveDeck&#x27;s hooks to the ticked agents and take them out of the others.</p>
+  <button type="button" data-send="connect">Connect</button>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

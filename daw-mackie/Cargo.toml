@@ -1,0 +1,10 @@
+[package]
+name = "daw-mackie"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk.workspace = true
+plugin-kit.workspace = true
+midi-io = { path = "../midi-io" }

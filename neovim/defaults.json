@@ -1,0 +1,23 @@
+{
+ "buffers-dial": {
+  "server": "__auto__"
+ },
+ "command": {
+  "server": "__auto__"
+ },
+ "lua": {
+  "server": "__auto__",
+  "show": false
+ },
+ "save-all": {
+  "server": "__auto__"
+ },
+ "status": {
+  "save": false,
+  "server": "__auto__"
+ },
+ "toggle-option": {
+  "option": "wrap",
+  "server": "__auto__"
+ }
+}

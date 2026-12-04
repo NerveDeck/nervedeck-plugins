@@ -1,0 +1,158 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.elgato-lights",
+  "Name": "Elgato Lights",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Key Light, Ring Light and Light Strip: power, brightness, temperature and color.",
+  "Category": "Elgato Lights",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/elgato-lights.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.elgato-lights.battery",
+      "Name": "Battery (Key Light Mini)",
+      "Tooltip": "Battery (Key Light Mini)",
+      "Icon": "icons/actions/battery",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/battery"
+        }
+      ],
+      "PropertyInspectorPath": "ui/battery.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.power",
+      "Name": "Power",
+      "Tooltip": "Power",
+      "Icon": "icons/actions/lightbulb",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/lightbulb-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/lightbulb",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/power.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.set-brightness",
+      "Name": "Set Brightness",
+      "Tooltip": "Set Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-brightness.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.set-color",
+      "Name": "Set Color (Light Strip)",
+      "Tooltip": "Set Color (Light Strip)",
+      "Icon": "icons/actions/palette",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/palette"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-color.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.set-temperature",
+      "Name": "Set Temperature",
+      "Tooltip": "Set Temperature",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-temperature.html"
+    },
+    {
+      "UUID": "com.nervedeck.elgato-lights.temperature-dial",
+      "Name": "Temperature",
+      "Tooltip": "Temperature",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Temperature"
+        }
+      },
+      "PropertyInspectorPath": "ui/temperature-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/elgato-lights.exe",
+  "CodePathMac": "bin/elgato-lights-mac",
+  "CodePathLinux": "bin/elgato-lights-linux"
+}

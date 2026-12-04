@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Button</span><select name="note" data-default="80"><option value="40">Assign: Track</option><option value="41">Assign: Send</option><option value="42">Assign: Pan / Surround</option><option value="43">Assign: Plug-in</option><option value="44">Assign: EQ</option><option value="45">Assign: Instrument</option><option value="50">Flip</option><option value="51">Global View</option><option value="52">Name / Value</option><option value="53">SMPTE / Beats</option><option value="54">F1</option><option value="55">F2</option><option value="56">F3</option><option value="57">F4</option><option value="58">F5</option><option value="59">F6</option><option value="60">F7</option><option value="61">F8</option><option value="62">MIDI Tracks</option><option value="63">Inputs</option><option value="64">Audio Tracks</option><option value="65">Audio Instruments</option><option value="66">Aux</option><option value="67">Buses</option><option value="68">Outputs</option><option value="69">User</option><option value="70">Shift</option><option value="71">Option</option><option value="72">Control</option><option value="73">Alt / Command</option><option value="74">Automation: Read / Off</option><option value="75">Automation: Write</option><option value="76">Automation: Trim</option><option value="77">Automation: Touch</option><option value="78">Automation: Latch</option><option value="79">Group</option><option value="80" selected>Save</option><option value="81">Undo</option><option value="82">Cancel</option><option value="83">Enter</option><option value="84">Marker</option><option value="85">Nudge</option><option value="86">Cycle</option><option value="87">Drop</option><option value="88">Replace</option><option value="89">Click</option><option value="90">Solo (global)</option><option value="96">Cursor Up</option><option value="97">Cursor Down</option><option value="98">Cursor Left</option><option value="99">Cursor Right</option><option value="100">Zoom</option><option value="101">Scrub</option><option value="102">User Switch A</option><option value="103">User Switch B</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Port to the DAW (optional on macOS / Linux)</span><input name="output" data-global placeholder="NerveDeck to DAW"></label>
+  <p class="hint">Leave both empty to use NerveDeck&#x27;s own &quot;NerveDeck Mackie&quot; port (pick it as the Mackie Control&#x27;s input and output in the DAW).</p>
+  <label class="row"><span>Port from the DAW (optional on macOS / Linux)</span><input name="input" data-global placeholder="DAW to NerveDeck"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Media source</span><select name="source" data-source="get-media-sources"></select></label>
+  <label class="row"><span>Action</span><select name="action"><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PLAY">Play</option><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE">Pause</option><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP">Stop</option><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_RESTART">Restart</option><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_NEXT">Next</option><option value="OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PREVIOUS">Previous</option></select></label>
+  <details>
+    <summary>OBS connection</summary>
+    <label class="row"><span>Host</span><input name="host" data-global placeholder="localhost"></label>
+    <label class="row"><span>Port</span><input name="port" data-global placeholder="4455" inputmode="numeric"></label>
+    <label class="row"><span>Password</span><input type="password" data-secret="password" placeholder="Leave empty to keep the saved one"></label>
+    <p class="hint">In OBS: Tools ▸ WebSocket Server Settings.</p>
+    <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

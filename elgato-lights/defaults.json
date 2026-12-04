@@ -1,0 +1,25 @@
+{
+ "brightness-dial": {
+  "light": "__all__",
+  "step": "5"
+ },
+ "power": {
+  "light": "__all__"
+ },
+ "set-brightness": {
+  "light": "__all__",
+  "value": "50"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "light": "__all__"
+ },
+ "set-temperature": {
+  "light": "__all__",
+  "value": "5000"
+ },
+ "temperature-dial": {
+  "light": "__all__",
+  "step": "100"
+ }
+}

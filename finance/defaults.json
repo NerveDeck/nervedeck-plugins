@@ -1,0 +1,11 @@
+{
+ "ticker": {
+  "currency": "usd",
+  "market": "crypto",
+  "span": "day"
+ },
+ "watchlist-position-dial": {
+  "currency": "usd",
+  "span": "day"
+ }
+}

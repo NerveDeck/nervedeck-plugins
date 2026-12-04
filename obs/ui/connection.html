@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <details>
+    <summary>OBS connection</summary>
+    <label class="row"><span>Host</span><input name="host" data-global placeholder="localhost"></label>
+    <label class="row"><span>Port</span><input name="port" data-global placeholder="4455" inputmode="numeric"></label>
+    <label class="row"><span>Password</span><input type="password" data-secret="password" placeholder="Leave empty to keep the saved one"></label>
+    <p class="hint">In OBS: Tools ▸ WebSocket Server Settings.</p>
+    <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

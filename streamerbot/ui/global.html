@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Variable name</span><input name="variable"></label>
+  <label class="row"><span>Persisted (saved between restarts)</span><input type="checkbox" name="persisted" checked></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Host</span><input name="host" data-global value="127.0.0.1" placeholder="127.0.0.1"></label>
+  <label class="row"><span>Port</span><input name="port" data-global value="8080" placeholder="8080"></label>
+  <label class="row"><span>Password (only if authentication is on)</span><input type="password" data-secret="password" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Kept in this computer&#x27;s credential store.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

@@ -1,0 +1,7 @@
+plugin sun #2775be
+action sun sun
+action bookmark bookmark
+action paintbrush paintbrush
+key sun sun
+key bookmark bookmark
+key paintbrush paintbrush

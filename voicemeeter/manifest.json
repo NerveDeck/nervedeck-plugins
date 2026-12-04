@@ -1,0 +1,188 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.voicemeeter",
+  "Name": "Voicemeeter",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Voicemeeter, Banana and Potato: strip and bus mute and gain on a dial, A1–A5 / B1–B3 routing, Macro Buttons and configurations.",
+  "Category": "Voicemeeter",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/voicemeeter.exe",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.voicemeeter.bus-gain-dial",
+      "Name": "Bus Gain",
+      "Tooltip": "Bus Gain",
+      "Icon": "icons/actions/sliders-vertical",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-vertical"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Bus Gain"
+        }
+      },
+      "PropertyInspectorPath": "ui/bus-gain-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.bus-mute",
+      "Name": "Bus Mute",
+      "Tooltip": "Bus Mute",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Unmuted"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/bus-mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.load-config",
+      "Name": "Load Configuration",
+      "Tooltip": "Load Configuration",
+      "Icon": "icons/actions/folder-open",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/folder-open"
+        }
+      ],
+      "PropertyInspectorPath": "ui/load-config.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.macro",
+      "Name": "Macro Button",
+      "Tooltip": "Macro Button",
+      "Icon": "icons/actions/square-mouse-pointer",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square-mouse-pointer"
+        }
+      ],
+      "PropertyInspectorPath": "ui/macro.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.restart-engine",
+      "Name": "Restart Audio Engine",
+      "Tooltip": "Restart Audio Engine",
+      "Icon": "icons/actions/rotate-cw",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rotate-cw"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.route",
+      "Name": "Strip Routing",
+      "Tooltip": "Strip Routing",
+      "Icon": "icons/actions/route",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/route.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.show",
+      "Name": "Show Voicemeeter",
+      "Tooltip": "Show Voicemeeter",
+      "Icon": "icons/actions/app-window",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/app-window"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.strip-gain-dial",
+      "Name": "Strip Gain",
+      "Tooltip": "Strip Gain",
+      "Icon": "icons/actions/sliders-vertical",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-vertical"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Strip Gain"
+        }
+      },
+      "PropertyInspectorPath": "ui/strip-gain-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.voicemeeter.strip-mute",
+      "Name": "Strip Mute",
+      "Tooltip": "Strip Mute",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Unmuted"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/strip-mute.html"
+    }
+  ],
+  "CodePathWin": "bin/voicemeeter.exe"
+}

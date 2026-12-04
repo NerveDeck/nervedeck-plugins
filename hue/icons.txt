@@ -1,0 +1,12 @@
+plugin sun #2775be
+action sun sun
+action lightbulb lightbulb
+action sparkles sparkles
+action palette palette
+action thermometer thermometer
+key sun sun
+key lightbulb-off lightbulb-off
+key lightbulb lightbulb
+key sparkles sparkles
+key palette palette
+key thermometer thermometer

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.wled",
+  "Name": "WLED",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "LED strips and matrices running WLED: power, brightness, presets, effects with speed and intensity, palettes, color and segments.",
+  "Category": "WLED",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/wled.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.wled.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.effect",
+      "Name": "Effect",
+      "Tooltip": "Effect",
+      "Icon": "icons/actions/sparkles",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sparkles"
+        }
+      ],
+      "PropertyInspectorPath": "ui/effect.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.effect-index-dial",
+      "Name": "Effect Index",
+      "Tooltip": "Effect Index",
+      "Icon": "icons/actions/sparkles",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sparkles"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Effect Index"
+        }
+      },
+      "PropertyInspectorPath": "ui/effect-index-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.intensity-dial",
+      "Name": "Effect Intensity",
+      "Tooltip": "Effect Intensity",
+      "Icon": "icons/actions/flame",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/flame"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Effect Intensity"
+        }
+      },
+      "PropertyInspectorPath": "ui/intensity-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.palette",
+      "Name": "Palette",
+      "Tooltip": "Palette",
+      "Icon": "icons/actions/palette",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/palette"
+        }
+      ],
+      "PropertyInspectorPath": "ui/palette.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.power",
+      "Name": "Power",
+      "Tooltip": "Power",
+      "Icon": "icons/actions/lightbulb",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/lightbulb-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/lightbulb",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/power.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.preset",
+      "Name": "Preset",
+      "Tooltip": "Preset",
+      "Icon": "icons/actions/bookmark",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/bookmark"
+        }
+      ],
+      "PropertyInspectorPath": "ui/preset.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.select-segment",
+      "Name": "Select Segment",
+      "Tooltip": "Select Segment",
+      "Icon": "icons/actions/layers",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/layers"
+        }
+      ],
+      "PropertyInspectorPath": "ui/select-segment.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.set-brightness",
+      "Name": "Set Brightness",
+      "Tooltip": "Set Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-brightness.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.set-color",
+      "Name": "Set Color",
+      "Tooltip": "Set Color",
+      "Icon": "icons/actions/paintbrush",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/paintbrush"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-color.html"
+    },
+    {
+      "UUID": "com.nervedeck.wled.speed-dial",
+      "Name": "Effect Speed",
+      "Tooltip": "Effect Speed",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Effect Speed"
+        }
+      },
+      "PropertyInspectorPath": "ui/intensity-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/wled.exe",
+  "CodePathMac": "bin/wled-mac",
+  "CodePathLinux": "bin/wled-linux"
+}

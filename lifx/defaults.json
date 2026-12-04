@@ -1,0 +1,34 @@
+{
+ "brightness-dial": {
+  "light": "__all__",
+  "step": "5"
+ },
+ "hue-dial": {
+  "light": "__all__",
+  "step": "10"
+ },
+ "power": {
+  "light": "__all__"
+ },
+ "saturation-dial": {
+  "light": "__all__",
+  "step": "5"
+ },
+ "set-brightness": {
+  "light": "__all__",
+  "value": "50"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "duration": "0",
+  "light": "__all__"
+ },
+ "set-temperature": {
+  "light": "__all__",
+  "value": "4000"
+ },
+ "temperature-dial": {
+  "light": "__all__",
+  "step": "100"
+ }
+}

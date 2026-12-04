@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Type</span><select name="flow" data-default="output"><option value="output" selected>Playback (speakers, headphones)</option><option value="input">Recording (microphones)</option></select></label>
+  <label class="row"><span>Device A</span><select name="device" data-source="get-audio-devices-fixed" data-depends="flow"></select></label>
+  <label class="row"><span>Device B</span><select name="device_b" data-source="get-audio-devices-fixed" data-depends="flow"></select></label>
+</body>
+</html>

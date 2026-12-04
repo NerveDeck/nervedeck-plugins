@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Monitor</span><select name="monitor" data-source="get-monitors" data-default="current"></select></label>
+  <div class="row"><span>X (from monitor left)</span><span class="fill"><input name="x" placeholder="(keep current)"><button type="button" data-fill="get-window-x" data-into="x" data-depends="monitor">Get current</button></span></div>
+  <div class="row"><span>Y (from monitor top)</span><span class="fill"><input name="y" placeholder="(keep current)"><button type="button" data-fill="get-window-y" data-into="y" data-depends="monitor">Get current</button></span></div>
+  <div class="row"><span>Width</span><span class="fill"><input name="w" placeholder="(keep current)"><button type="button" data-fill="get-window-w" data-into="w">Get current</button></span></div>
+  <div class="row"><span>Height</span><span class="fill"><input name="h" placeholder="(keep current)"><button type="button" data-fill="get-window-h" data-into="h">Get current</button></span></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+ "cc": {
+  "channel": "1",
+  "controller": "7",
+  "port": "",
+  "value": "127"
+ },
+ "cc-toggle": {
+  "channel": "1",
+  "controller": "64",
+  "feedback": "none",
+  "off": "0",
+  "on": "127",
+  "port": ""
+ },
+ "cc-value-dial": {
+  "channel": "1",
+  "controller": "1",
+  "feedback": "none",
+  "port": "",
+  "step": "1"
+ },
+ "note": {
+  "channel": "1",
+  "note": "C4",
+  "port": "",
+  "velocity": "100"
+ },
+ "program": {
+  "channel": "1",
+  "port": "",
+  "program": "1"
+ },
+ "raw": {
+  "port": ""
+ },
+ "received": {
+  "channel": "any",
+  "kind": "cc",
+  "port": ""
+ }
+}

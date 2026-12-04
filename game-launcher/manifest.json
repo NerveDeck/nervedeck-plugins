@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.game-launcher",
+  "Name": "Game Launcher",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Launch your installed Steam, Heroic and Lutris games from a key or a wheel, and close a running game.",
+  "Category": "Game Launcher",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/game-launcher.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.game-launcher.close",
+      "Name": "Close Game",
+      "Tooltip": "Close Game",
+      "Icon": "icons/actions/circle-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle-x"
+        }
+      ],
+      "PropertyInspectorPath": "ui/close.html"
+    },
+    {
+      "UUID": "com.nervedeck.game-launcher.launch",
+      "Name": "Launch Game",
+      "Tooltip": "Launch Game",
+      "Icon": "icons/actions/gamepad-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gamepad-2"
+        }
+      ],
+      "PropertyInspectorPath": "ui/launch.html"
+    },
+    {
+      "UUID": "com.nervedeck.game-launcher.open-page",
+      "Name": "Open Launcher Page",
+      "Tooltip": "Open Launcher Page",
+      "Icon": "icons/actions/library",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/library"
+        }
+      ],
+      "PropertyInspectorPath": "ui/open-page.html"
+    }
+  ],
+  "CodePathWin": "bin/game-launcher.exe",
+  "CodePathMac": "bin/game-launcher-mac",
+  "CodePathLinux": "bin/game-launcher-linux"
+}

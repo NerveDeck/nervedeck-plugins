@@ -1,0 +1,9 @@
+plugin play #2775be
+action play play
+action volume-2 volume-2
+action pause pause
+action square square
+key play play
+key volume-2 volume-2
+key pause pause
+key square square

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.midi",
+  "Name": "MIDI",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Send MIDI notes, control changes, program changes and raw messages to any MIDI port, turn a CC on a dial, and show incoming CCs and notes on a key.",
+  "Category": "MIDI",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/midi.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.midi.cc",
+      "Name": "Control Change",
+      "Tooltip": "Control Change",
+      "Icon": "icons/actions/sliders-horizontal",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-horizontal"
+        }
+      ],
+      "PropertyInspectorPath": "ui/cc.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.cc-toggle",
+      "Name": "CC Toggle",
+      "Tooltip": "CC Toggle",
+      "Icon": "icons/actions/toggle-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/toggle-left",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/toggle-right",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/cc-toggle.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.cc-value-dial",
+      "Name": "CC Value",
+      "Tooltip": "CC Value",
+      "Icon": "icons/actions/circle-gauge",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle-gauge"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "CC Value"
+        }
+      },
+      "PropertyInspectorPath": "ui/cc-value-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.note",
+      "Name": "Note",
+      "Tooltip": "Note",
+      "Icon": "icons/actions/piano",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/piano",
+          "Name": "Note"
+        },
+        {
+          "Image": "icons/keys/music",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "ui/note.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.program",
+      "Name": "Program Change",
+      "Tooltip": "Program Change",
+      "Icon": "icons/actions/list-music",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/list-music"
+        }
+      ],
+      "PropertyInspectorPath": "ui/program.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.raw",
+      "Name": "Send MIDI Message",
+      "Tooltip": "Send MIDI Message",
+      "Icon": "icons/actions/binary",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/binary"
+        }
+      ],
+      "PropertyInspectorPath": "ui/raw.html"
+    },
+    {
+      "UUID": "com.nervedeck.midi.received",
+      "Name": "Received Value",
+      "Tooltip": "Received Value",
+      "Icon": "icons/actions/activity",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/activity"
+        }
+      ],
+      "PropertyInspectorPath": "ui/received.html"
+    }
+  ],
+  "CodePathWin": "bin/midi.exe",
+  "CodePathMac": "bin/midi-mac",
+  "CodePathLinux": "bin/midi-linux"
+}

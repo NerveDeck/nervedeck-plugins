@@ -1,0 +1,192 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.streamlabs",
+  "Name": "Streamlabs Desktop",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Go live, record, replay buffer, scenes, sources and audio in Streamlabs Desktop.",
+  "Category": "Streamlabs Desktop",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/streamlabs.exe",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.streamlabs.audio-mute",
+      "Name": "Mute Audio Source",
+      "Tooltip": "Mute Audio Source",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "On"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/audio-mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.audio-volume-dial",
+      "Name": "Audio Source Volume",
+      "Tooltip": "Audio Source Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Audio Source Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/audio-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.record",
+      "Name": "Record",
+      "Tooltip": "Record",
+      "Icon": "icons/actions/circle",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Not Recording"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "Recording"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.replay-buffer",
+      "Name": "Replay Buffer",
+      "Tooltip": "Replay Buffer",
+      "Icon": "icons/actions/history",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Buffer Off"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "Buffer On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.save-replay",
+      "Name": "Save Replay",
+      "Tooltip": "Save Replay",
+      "Icon": "icons/actions/save",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/save"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.scene",
+      "Name": "Scene",
+      "Tooltip": "Scene",
+      "Icon": "icons/actions/layout-grid",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/layout-grid",
+          "Name": "Not Live"
+        },
+        {
+          "Image": "icons/keys/circle-check",
+          "Name": "Live"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/scene.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.source-visibility",
+      "Name": "Source Visibility",
+      "Tooltip": "Source Visibility",
+      "Icon": "icons/actions/eye",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/eye",
+          "Name": "Visible"
+        },
+        {
+          "Image": "icons/keys/eye-off",
+          "Name": "Hidden"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/source-visibility.html"
+    },
+    {
+      "UUID": "com.nervedeck.streamlabs.stream",
+      "Name": "Go Live",
+      "Tooltip": "Go Live",
+      "Icon": "icons/actions/radio-tower",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Offline"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "Live"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    }
+  ],
+  "CodePathWin": "bin/streamlabs.exe",
+  "CodePathMac": "bin/streamlabs-mac"
+}

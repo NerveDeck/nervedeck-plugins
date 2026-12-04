@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Turn moves by</span><select name="by" data-default="channel"><option value="channel" selected>One track</option><option value="bank">A bank of 8</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Port to the DAW (optional on macOS / Linux)</span><input name="output" data-global placeholder="NerveDeck to DAW"></label>
+  <p class="hint">Leave both empty to use NerveDeck&#x27;s own &quot;NerveDeck Mackie&quot; port (pick it as the Mackie Control&#x27;s input and output in the DAW).</p>
+  <label class="row"><span>Port from the DAW (optional on macOS / Linux)</span><input name="input" data-global placeholder="DAW to NerveDeck"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

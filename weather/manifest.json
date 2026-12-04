@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.weather",
+  "Name": "Weather",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Current weather, forecast and air quality for any place (Open-Meteo, no account).",
+  "Category": "Weather",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/weather.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.weather.air-quality",
+      "Name": "Air Quality",
+      "Tooltip": "Air Quality",
+      "Icon": "icons/actions/wind",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/wind"
+        }
+      ],
+      "PropertyInspectorPath": "ui/air-quality.html"
+    },
+    {
+      "UUID": "com.nervedeck.weather.weather",
+      "Name": "Weather",
+      "Tooltip": "Weather",
+      "Icon": "icons/actions/cloud-sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/cloud-sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/weather.html"
+    }
+  ],
+  "CodePathWin": "bin/weather.exe",
+  "CodePathMac": "bin/weather-mac",
+  "CodePathLinux": "bin/weather-linux"
+}

@@ -1,0 +1,8 @@
+{
+ "air-quality": {
+  "scale": "us"
+ },
+ "weather": {
+  "units": "c"
+ }
+}

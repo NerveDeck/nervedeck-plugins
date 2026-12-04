@@ -1,0 +1,14 @@
+plugin sun #2775be
+action sun sun
+action palette palette
+action lightbulb lightbulb
+action droplet droplet
+action paintbrush paintbrush
+action thermometer thermometer
+key sun sun
+key palette palette
+key lightbulb-off lightbulb-off
+key lightbulb lightbulb
+key droplet droplet
+key paintbrush paintbrush
+key thermometer thermometer

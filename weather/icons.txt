@@ -1,0 +1,15 @@
+plugin wind #2775be
+action wind wind
+action cloud-sun cloud-sun
+key wind wind
+key cloud-sun cloud-sun
+key sun sun
+key moon moon
+key cloud-moon cloud-moon
+key cloud cloud
+key cloud-fog cloud-fog
+key cloud-drizzle cloud-drizzle
+key cloud-rain cloud-rain
+key cloud-snow cloud-snow
+key cloud-lightning cloud-lightning
+key cloud-off cloud-off

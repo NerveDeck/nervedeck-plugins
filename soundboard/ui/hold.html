@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Sound file (mp3, wav, ogg, flac)</span><input name="file" placeholder="~/Sounds/airhorn.mp3"></label>
+  <label class="row"><span>Output device</span><select name="output" data-source="outputs" data-default="default"></select></label>
+  <label class="row"><span>Also play on</span><select name="output2" data-source="outputs-or-none"></select></label>
+  <p class="hint">A second device, e.g. a virtual cable into your microphone (VB-Cable, BlackHole, a PipeWire null sink) plus your headphones.</p>
+  <label class="row"><span>Volume (%)</span><input name="volume" value="100" placeholder="100"></label>
+  <label class="row"><span>Loop while held</span><input type="checkbox" name="loop" checked></label>
+</body>
+</html>

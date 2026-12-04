@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.youtube",
+  "Name": "YouTube",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "YouTube live viewers, channel stats and the Studio live dashboard (read-only sign-in).",
+  "Category": "YouTube",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/youtube.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.youtube.channel-stats",
+      "Name": "Channel Stats",
+      "Tooltip": "Channel Stats",
+      "Icon": "icons/actions/users",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/users"
+        }
+      ],
+      "PropertyInspectorPath": "ui/channel-stats.html"
+    },
+    {
+      "UUID": "com.nervedeck.youtube.dashboard",
+      "Name": "Live Dashboard",
+      "Tooltip": "Live Dashboard",
+      "Icon": "icons/actions/layout-dashboard",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/layout-dashboard"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.youtube.viewers",
+      "Name": "Viewers",
+      "Tooltip": "Viewers",
+      "Icon": "icons/actions/eye",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/eye"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    }
+  ],
+  "CodePathWin": "bin/youtube.exe",
+  "CodePathMac": "bin/youtube-mac",
+  "CodePathLinux": "bin/youtube-linux"
+}

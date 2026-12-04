@@ -1,0 +1,20 @@
+{
+ "next": {
+  "player": "__auto__"
+ },
+ "now-playing": {
+  "cover": true,
+  "player": "__auto__",
+  "press": true
+ },
+ "play-pause": {
+  "player": "__auto__"
+ },
+ "position-dial": {
+  "player": "__auto__",
+  "step": "5"
+ },
+ "previous": {
+  "player": "__auto__"
+ }
+}

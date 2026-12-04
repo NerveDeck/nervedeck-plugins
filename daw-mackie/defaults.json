@@ -1,0 +1,34 @@
+{
+ "bank": {
+  "move": "bank-right"
+ },
+ "bank-scroll-dial": {
+  "by": "channel"
+ },
+ "button": {
+  "note": "80"
+ },
+ "fader-dial": {
+  "step": "2",
+  "strip": "1"
+ },
+ "jog-dial": {
+  "step": "1"
+ },
+ "mute": {
+  "strip": "1"
+ },
+ "rec-arm": {
+  "strip": "1"
+ },
+ "select": {
+  "strip": "1"
+ },
+ "solo": {
+  "strip": "1"
+ },
+ "vpot-dial": {
+  "step": "1",
+  "strip": "1"
+ }
+}

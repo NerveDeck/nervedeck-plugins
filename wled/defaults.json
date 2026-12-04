@@ -1,0 +1,44 @@
+{
+ "brightness-dial": {
+  "device": "__all__",
+  "step": "5"
+ },
+ "effect": {
+  "device": "__all__",
+  "segment": "selected"
+ },
+ "effect-index-dial": {
+  "device": "__all__",
+  "segment": "selected"
+ },
+ "intensity-dial": {
+  "device": "__all__",
+  "segment": "selected",
+  "step": "5"
+ },
+ "palette": {
+  "device": "__all__",
+  "segment": "selected"
+ },
+ "power": {
+  "device": "__all__"
+ },
+ "preset": {
+  "device": "__all__"
+ },
+ "set-brightness": {
+  "device": "__all__",
+  "value": "50"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "device": "__all__",
+  "segment": "selected",
+  "slot": "0"
+ },
+ "speed-dial": {
+  "device": "__all__",
+  "segment": "selected",
+  "step": "5"
+ }
+}

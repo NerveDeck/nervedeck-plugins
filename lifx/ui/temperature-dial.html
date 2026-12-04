@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Light</span><select name="light" data-source="lights" data-default="__all__"></select></label>
+  <label class="row"><span>Step (K)</span><input name="step" value="100" placeholder="100"></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Light addresses (optional)</span><input name="addresses" data-global placeholder="192.168.1.60"></label>
+  <p class="hint">Lights on this network are found automatically. Add addresses only for lights that are not found (for example on another subnet).</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

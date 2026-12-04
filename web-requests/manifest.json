@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.web-requests",
+  "Name": "Web Requests",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Call any web address from a key: webhooks (IFTTT, n8n, Zapier, Make), REST APIs, local servers. Show a value from a JSON reply on a key, and switch things on and off.",
+  "Category": "Web Requests",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/web-requests.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.web-requests.request",
+      "Name": "HTTP Request",
+      "Tooltip": "HTTP Request",
+      "Icon": "icons/actions/send",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/send"
+        }
+      ],
+      "PropertyInspectorPath": "ui/request.html"
+    },
+    {
+      "UUID": "com.nervedeck.web-requests.toggle",
+      "Name": "HTTP Toggle",
+      "Tooltip": "HTTP Toggle",
+      "Icon": "icons/actions/toggle-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/toggle-left",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/toggle-right",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/toggle.html"
+    },
+    {
+      "UUID": "com.nervedeck.web-requests.value",
+      "Name": "Show Value",
+      "Tooltip": "Show Value",
+      "Icon": "icons/actions/braces",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/braces"
+        }
+      ],
+      "PropertyInspectorPath": "ui/value.html"
+    }
+  ],
+  "CodePathWin": "bin/web-requests.exe",
+  "CodePathMac": "bin/web-requests-mac",
+  "CodePathLinux": "bin/web-requests-linux"
+}

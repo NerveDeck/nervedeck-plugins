@@ -1,0 +1,9 @@
+{
+ "latency": {
+  "host": "one.one.one.one"
+ },
+ "speed-test": {
+  "every": "0",
+  "show": "all"
+ }
+}

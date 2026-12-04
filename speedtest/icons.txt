@@ -1,0 +1,5 @@
+plugin activity #2775be
+action activity activity
+action gauge gauge
+key activity activity
+key gauge gauge

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.text-to-speech",
+  "Name": "Text to Speech",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Read the selected text, the clipboard or your own text aloud with your computer's voices. Stop it, pick the voice, and set rate and volume on dials.",
+  "Category": "Text to Speech",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/text-to-speech.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.text-to-speech.rate-dial",
+      "Name": "Speech Rate",
+      "Tooltip": "Speech Rate",
+      "Icon": "icons/actions/gauge",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/gauge"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Speech Rate"
+        }
+      },
+      "PropertyInspectorPath": "ui/rate-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.text-to-speech.speak",
+      "Name": "Speak Text",
+      "Tooltip": "Speak Text",
+      "Icon": "icons/actions/speech",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/speech"
+        }
+      ],
+      "PropertyInspectorPath": "ui/speak.html"
+    },
+    {
+      "UUID": "com.nervedeck.text-to-speech.stop",
+      "Name": "Stop Speaking",
+      "Tooltip": "Stop Speaking",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Not speaking"
+        },
+        {
+          "Image": "icons/keys/square",
+          "Name": "Speaking"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.text-to-speech.voice",
+      "Name": "Use Voice",
+      "Tooltip": "Use Voice",
+      "Icon": "icons/actions/user-round",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/user-round",
+          "Name": "Voice"
+        },
+        {
+          "Image": "icons/keys/user-round-check",
+          "Name": "Voice in use"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/voice.html"
+    },
+    {
+      "UUID": "com.nervedeck.text-to-speech.volume-dial",
+      "Name": "Speech Volume",
+      "Tooltip": "Speech Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Speech Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/volume-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/text-to-speech.exe",
+  "CodePathMac": "bin/text-to-speech-mac",
+  "CodePathLinux": "bin/text-to-speech-linux"
+}

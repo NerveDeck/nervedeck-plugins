@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>method</span><select name="method" data-default="POST"><option value="GET">GET</option><option value="POST" selected>POST</option><option value="PUT">PUT</option><option value="PATCH">PATCH</option><option value="DELETE">DELETE</option><option value="HEAD">HEAD</option></select></label>
+  <label class="row"><span>URL</span><input name="url" placeholder="https://example.com/hook"></label>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+  <label class="row"><span>body (optional)</span><textarea name="body" placeholder="{&quot;text&quot;: &quot;{selection}&quot;}"></textarea></label>
+  <p class="hint">Placeholders in a JSON body are escaped for JSON, in a form body for a URL.</p>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+  <label class="row"><span>Body is</span><select name="body_type" data-default="json"><option value="json" selected>JSON</option><option value="form">Form (a=1&amp;b=2)</option><option value="text">Plain text</option></select></label>
+  <label class="row"><span>Headers (optional)</span><textarea name="headers" placeholder="Accept: application/json
+X-Api-Key: …"></textarea></label>
+  <p class="hint">One Name: value per line. Keep tokens out of here: save them in Connection below and pick them under Token.</p>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+  <label class="row"><span>Token (optional)</span><select name="token" data-source="tokens"></select></label>
+  <p class="hint">A token saved in Connection below, sent as a header.</p>
+  <label class="row"><span>Send the token as</span><input name="token_header" value="Authorization: Bearer" placeholder="Authorization: Bearer"></label>
+  <p class="hint">The header name, a colon, and any text before the token (&quot;Authorization: Bearer&quot;, &quot;X-Api-Key:&quot;).</p>
+  <label class="row"><span>After the request, show</span><select name="show" data-default="none"><option value="none" selected>Nothing (a check mark on success)</option><option value="status">The status code</option><option value="value">A value from the JSON reply</option><option value="text">The reply&#x27;s text</option></select></label>
+  <label class="row" data-show-if="show=value"><span>Value path</span><input name="path" placeholder="data.items[0].name"></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Token 1 name (optional)</span><input name="TOKEN_1_NAME" data-global placeholder="GitHub"></label>
+  <label class="row"><span>Token 1</span><input type="password" data-secret="TOKEN_1" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Tokens are kept in this computer&#x27;s credential store, never in your layout. Leave all empty if your requests need none.</p>
+  <label class="row"><span>Token 2 name (optional)</span><input name="TOKEN_2_NAME" data-global></label>
+  <label class="row"><span>Token 2</span><input type="password" data-secret="TOKEN_2" placeholder="Leave empty to keep the saved one"></label>
+  <label class="row"><span>Token 3 name (optional)</span><input name="TOKEN_3_NAME" data-global></label>
+  <label class="row"><span>Token 3</span><input type="password" data-secret="TOKEN_3" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

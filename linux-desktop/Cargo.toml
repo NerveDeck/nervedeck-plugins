@@ -1,0 +1,11 @@
+[package]
+name = "linux-desktop"
+version = "0.3.0"
+edition = "2021"
+publish = false
+description = "KDE Plasma / GNOME window commands and desktop entry icons shared by the Linux plugins (not a plugin); a layer over nervedeck_sdk::os::linux."
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["os-window"] }
+base64.workspace = true
+zbus.workspace = true

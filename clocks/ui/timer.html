@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Length</span><input name="length" value="5m" placeholder="5m, 90s, 1h30m or 10:00"></label>
+  <label class="row"><span>Text file</span><input type="checkbox" name="to_file"></label>
+  <p class="hint">Writes the time left to a file, for an OBS text source.</p>
+  <label class="row" data-show-if="to_file"><span>File</span><input name="file_path" placeholder="countdown.txt in the plugin's data folder"></label>
+  <label class="row" data-show-if="to_file"><span>In the file</span><select name="file_format"><option value="">mm:ss, h:mm:ss from an hour up</option><option value="mmss">mm:ss (minutes past 59)</option><option value="hhmmss">hh:mm:ss</option></select></label>
+  <label class="row" data-show-if="to_file"><span>At zero</span><input name="end_text" placeholder="00:00"></label>
+</body>
+</html>

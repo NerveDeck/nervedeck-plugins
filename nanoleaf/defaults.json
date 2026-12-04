@@ -1,0 +1,20 @@
+{
+ "brightness-dial": {
+  "device": "__all__",
+  "step": "5"
+ },
+ "effect": {
+  "device": "__all__"
+ },
+ "power": {
+  "device": "__all__"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "device": "__all__"
+ },
+ "temperature-dial": {
+  "device": "__all__",
+  "step": "100"
+ }
+}

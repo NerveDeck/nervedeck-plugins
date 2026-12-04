@@ -1,0 +1,15 @@
+{
+ "attention": {
+  "agent": "all"
+ },
+ "claude-limits": {
+  "window": "5h"
+ },
+ "codex-limits": {
+  "window": "primary"
+ },
+ "status": {
+  "agent": "all",
+  "show_agent": false
+ }
+}

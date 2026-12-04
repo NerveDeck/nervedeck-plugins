@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["web-requests", "ytmusic", "youtube", "streamerbot", "streamlabs", "voicemod", "vlc", "sd-devices", "coding-agents", "daw-mackie", "midi", "voicemeeter", "soundboard", "slides", "apple-music", "clocks", "docker", "elgato-lights", "files", "finance", "game-launcher", "govee", "hardware-monitor", "hue", "lifx", "linux-tools", "nanoleaf", "neovim", "now-playing", "obs", "openrgb", "speedtest", "text-to-speech", "toolbox", "usb-camera", "weather", "wled", "common/keys", "common/kit"]
+
+[workspace.dependencies]
+sha2 = "0.10"
+tungstenite = { version = "0.24", default-features = false, features = ["handshake"] }
+nervedeck-sdk = { path = "../nervedeck-sdk" }
+plugin-kit = { path = "common/kit" }
+plugin-keys = { path = "common/keys" }
+base64 = "0.22"
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }

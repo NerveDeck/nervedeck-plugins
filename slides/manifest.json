@@ -1,0 +1,167 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.slides",
+  "Name": "Slides",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Present from NerveDeck: next and previous slide, start, end, go to slide, black screen and a slide counter in LibreOffice Impress.",
+  "Category": "Slides",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/slides.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.slides.black",
+      "Name": "Black Screen",
+      "Tooltip": "Black Screen",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Showing"
+        },
+        {
+          "Image": "icons/keys/eye-off",
+          "Name": "Black"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.counter",
+      "Name": "Slide Counter",
+      "Tooltip": "Slide Counter",
+      "Icon": "icons/actions/presentation",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/presentation"
+        }
+      ],
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.end",
+      "Name": "End Slide Show",
+      "Tooltip": "End Slide Show",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ],
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.goto",
+      "Name": "Go to Slide",
+      "Tooltip": "Go to Slide",
+      "Icon": "icons/actions/hash",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/hash"
+        }
+      ],
+      "PropertyInspectorPath": "ui/goto.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.next",
+      "Name": "Next Slide",
+      "Tooltip": "Next Slide",
+      "Icon": "icons/actions/chevron-right",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/chevron-right"
+        }
+      ],
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.previous",
+      "Name": "Previous Slide",
+      "Tooltip": "Previous Slide",
+      "Icon": "icons/actions/chevron-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/chevron-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.start",
+      "Name": "Start Slide Show",
+      "Tooltip": "Start Slide Show",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "PropertyInspectorPath": "ui/black.html"
+    },
+    {
+      "UUID": "com.nervedeck.slides.white",
+      "Name": "White Screen",
+      "Tooltip": "White Screen",
+      "Icon": "icons/actions/square-dashed",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square-dashed",
+          "Name": "Showing"
+        },
+        {
+          "Image": "icons/keys/eye-off",
+          "Name": "White"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/black.html"
+    }
+  ],
+  "CodePathWin": "bin/slides.exe",
+  "CodePathMac": "bin/slides-mac",
+  "CodePathLinux": "bin/slides-linux"
+}

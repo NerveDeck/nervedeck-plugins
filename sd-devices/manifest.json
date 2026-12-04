@@ -1,0 +1,251 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.sd-devices",
+  "Name": "sd-devices",
+  "Version": "0.1.0.0",
+  "Author": "NerveDeck",
+  "Description": "Use this vendor's deck devices: their keys, display strips and dials.",
+  "Icon": "icons/app-icon",
+  "SDKVersion": 2,
+  "CodePath": "bin/sd-devices.exe",
+  "CodePathWin": "bin/sd-devices.exe",
+  "CodePathMac": "bin/sd-devices-mac",
+  "CodePathLinux": "bin/sd-devices-linux",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.4"
+  },
+  "Actions": [],
+  "Devices": {
+    "Layouts": [
+      {
+        "id": "keys4x2-dials4",
+        "label": "StreamDeckPlus",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "strip",
+            "strip",
+            "strip",
+            "strip"
+          ],
+          [
+            "dial",
+            "dial",
+            "dial",
+            "dial"
+          ]
+        ],
+        "screen": {
+          "w": 800,
+          "h": 480
+        },
+        "strip": {
+          "w": 800,
+          "h": 100
+        }
+      },
+      {
+        "id": "keys9x4-dials6",
+        "label": "StreamDeckPlusXL",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "strip",
+            "strip",
+            "strip",
+            "strip",
+            "strip",
+            "strip"
+          ],
+          [
+            "dial",
+            "dial",
+            "dial",
+            "dial",
+            "dial",
+            "dial"
+          ]
+        ]
+      },
+      {
+        "id": "keys5x3",
+        "label": "StreamDeckClassic",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ]
+        ]
+      },
+      {
+        "id": "keys8x4",
+        "label": "StreamDeckXL",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key",
+            "key"
+          ]
+        ]
+      },
+      {
+        "id": "keys4x2-sensors2",
+        "label": "StreamDeckNeo",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key"
+          ]
+        ]
+      },
+      {
+        "id": "keys3x2",
+        "label": "StreamDeckMini",
+        "matrix": [
+          [
+            "key",
+            "key",
+            "key"
+          ],
+          [
+            "key",
+            "key",
+            "key"
+          ]
+        ]
+      }
+    ]
+  }
+}

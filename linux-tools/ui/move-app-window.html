@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>App</span><input name="app" list="app-list"></label>
+  <datalist id="app-list" data-source="get-open-apps"></datalist>
+  <label class="row"><span>Position</span><select name="position" data-default="left-half"><option value="left-half" selected>Left half</option><option value="right-half">Right half</option><option value="top-half">Top half</option><option value="bottom-half">Bottom half</option><option value="top-left">Top left</option><option value="top-right">Top right</option><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option><option value="left-third">Left third</option><option value="center-third">Center third</option><option value="right-third">Right third</option><option value="fill">Fill display</option><option value="center">Center</option><option value="maximize">Maximize</option><option value="minimize">Minimize</option><option value="front">Bring to front only</option><option value="custom">Custom…</option></select></label>
+  <label class="row"><span>Monitor</span><select name="monitor" data-source="get-monitors" data-default="current"></select></label>
+  <label class="row" data-show-if="position=custom"><span>X (from monitor left)</span><input name="x" placeholder="(keep current)"></label>
+  <label class="row" data-show-if="position=custom"><span>Y (from monitor top)</span><input name="y" placeholder="(keep current)"></label>
+  <label class="row" data-show-if="position=custom"><span>Width</span><input name="w" placeholder="(keep current)"></label>
+  <label class="row" data-show-if="position=custom"><span>Height</span><input name="h" placeholder="(keep current)"></label>
+  <label class="row"><span>Bring it to the front</span><input type="checkbox" name="focus"></label>
+</body>
+</html>

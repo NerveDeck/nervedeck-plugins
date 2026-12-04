@@ -1,0 +1,151 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.docker",
+  "Name": "Docker",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Start, stop and restart containers and Compose projects, and see what is running. Works with Docker Desktop, Docker Engine, Colima, OrbStack and Podman.",
+  "Category": "Docker",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/docker.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.docker.container",
+      "Name": "Start / Stop Container",
+      "Tooltip": "Start / Stop Container",
+      "Icon": "icons/actions/container",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Stopped"
+        },
+        {
+          "Image": "icons/keys/play",
+          "Name": "Running"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/container.html"
+    },
+    {
+      "UUID": "com.nervedeck.docker.project",
+      "Name": "Start / Stop Compose Project",
+      "Tooltip": "Start / Stop Compose Project",
+      "Icon": "icons/actions/layers",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Stopped"
+        },
+        {
+          "Image": "icons/keys/play",
+          "Name": "Running"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/project.html"
+    },
+    {
+      "UUID": "com.nervedeck.docker.restart",
+      "Name": "Restart Container",
+      "Tooltip": "Restart Container",
+      "Icon": "icons/actions/rotate-cw",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rotate-cw"
+        }
+      ],
+      "PropertyInspectorPath": "ui/container.html"
+    },
+    {
+      "UUID": "com.nervedeck.docker.running-count",
+      "Name": "Running Containers",
+      "Tooltip": "Running Containers",
+      "Icon": "icons/actions/boxes",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/boxes"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.docker.start",
+      "Name": "Start Container",
+      "Tooltip": "Start Container",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "PropertyInspectorPath": "ui/container.html"
+    },
+    {
+      "UUID": "com.nervedeck.docker.status",
+      "Name": "Container Status",
+      "Tooltip": "Container Status",
+      "Icon": "icons/actions/activity",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/activity"
+        }
+      ],
+      "PropertyInspectorPath": "ui/container.html"
+    },
+    {
+      "UUID": "com.nervedeck.docker.stop",
+      "Name": "Stop Container",
+      "Tooltip": "Stop Container",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ],
+      "PropertyInspectorPath": "ui/container.html"
+    }
+  ],
+  "CodePathWin": "bin/docker.exe",
+  "CodePathMac": "bin/docker-mac",
+  "CodePathLinux": "bin/docker-linux"
+}

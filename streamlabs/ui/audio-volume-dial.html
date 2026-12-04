@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Audio source</span><select name="source" data-source="get-audio-sources"></select></label>
+  <label class="row"><span>Step (%)</span><input name="step" value="5" placeholder="5"></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>API token</span><input type="password" data-secret="token" placeholder="Leave empty to keep the saved one"></label>
+  <label class="row"><span>Port</span><input name="port" data-global value="59650" placeholder="59650"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

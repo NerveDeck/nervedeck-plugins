@@ -1,0 +1,32 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: nervedeck-plugins
+    steps:
+      # The plugins use the SDK by the sibling path ../nervedeck-sdk.
+      - uses: actions/checkout@v4
+        with:
+          path: nervedeck-plugins
+      - uses: actions/checkout@v4
+        with:
+          repository: NerveDeck/nervedeck-sdk
+          path: nervedeck-sdk
+      - run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nervedeck-plugins
+      - run: python3 scripts/release.py check
+      - run: cargo test --workspace

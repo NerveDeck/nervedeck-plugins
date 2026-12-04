@@ -1,0 +1,7 @@
+plugin users #2775be
+action users users
+action layout-dashboard layout-dashboard
+action eye eye
+key users users
+key layout-dashboard layout-dashboard
+key eye eye

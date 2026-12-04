@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Neovim</span><input name="server" list="server-list" value="__auto__" placeholder="Newest Neovim, or an address (--listen)"></label>
+  <datalist id="server-list" data-source="servers"></datalist>
+  <label class="row"><span>Ex command (one per line)</span><textarea name="command" placeholder=":write"></textarea></label>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+</body>
+</html>

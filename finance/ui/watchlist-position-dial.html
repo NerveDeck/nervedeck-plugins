@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Coins</span><input name="coins" placeholder="BTC, ETH, SOL"></label>
+  <p class="hint">Symbols or CoinGecko ids (bitcoin, usd-coin), comma separated.</p>
+  <label class="row"><span>Stocks, ETFs, indices, forex</span><input name="stocks" placeholder="AAPL, VOO, ^GSPC, EURUSD=X"></label>
+  <p class="hint">Yahoo Finance symbols, comma separated: RELIANCE.NS for NSE, VOD.L for London.</p>
+  <label class="row"><span>Currency for coins</span><input name="currency" value="usd" placeholder="usd"></label>
+  <p class="hint">Any currency CoinGecko quotes in: usd, eur, gbp, inr, jpy, btc… Stocks show their exchange&#x27;s currency.</p>
+  <label class="row"><span>Chart and change over</span><select name="span" data-default="day"><option value="day" selected>24 hours / today</option><option value="week">7 days / 5 trading days</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>CoinGecko Demo API key (optional)</span><input type="password" data-secret="coingecko_key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Not needed: prices work without a key. A free Demo key (coingecko.com ▸ Developer Dashboard) raises the rate limit for long watchlists. Kept in this computer&#x27;s credential store.</p>
+  <label class="row"><span>Finnhub API key (optional)</span><input type="password" data-secret="finnhub_key" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Not needed: stock prices come from Yahoo Finance without a key. A free Finnhub key (finnhub.io) is used for stock prices whenever Yahoo can&#x27;t be reached (no chart then). Kept in this computer&#x27;s credential store.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

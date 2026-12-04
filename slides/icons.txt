@@ -1,0 +1,16 @@
+plugin square #2775be
+action square square
+action presentation presentation
+action hash hash
+action chevron-right chevron-right
+action chevron-left chevron-left
+action play play
+action square-dashed square-dashed
+key square square
+key eye-off eye-off
+key presentation presentation
+key hash hash
+key chevron-right chevron-right
+key chevron-left chevron-left
+key play play
+key square-dashed square-dashed

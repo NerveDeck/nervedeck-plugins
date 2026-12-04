@@ -1,0 +1,11 @@
+[package]
+name = "plugin-kit"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk = { workspace = true }
+
+[features]
+secrets = ["nervedeck-sdk/secrets"]

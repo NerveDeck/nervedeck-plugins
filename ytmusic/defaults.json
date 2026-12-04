@@ -1,0 +1,11 @@
+{
+ "now-playing": {
+  "art": true
+ },
+ "seek": {
+  "seconds": "10"
+ },
+ "volume-dial": {
+  "step": "5"
+ }
+}

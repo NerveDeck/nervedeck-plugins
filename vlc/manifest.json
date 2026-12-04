@@ -1,0 +1,230 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.vlc",
+  "Name": "VLC",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Control VLC over its built-in HTTP interface.",
+  "Category": "VLC",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/vlc.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.vlc.fullscreen",
+      "Name": "Fullscreen",
+      "Tooltip": "Fullscreen",
+      "Icon": "icons/actions/maximize",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Windowed"
+        },
+        {
+          "Image": "icons/keys/maximize",
+          "Name": "Fullscreen"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.next",
+      "Name": "Next",
+      "Tooltip": "Next",
+      "Icon": "icons/actions/skip-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-forward"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.open-url",
+      "Name": "Open Stream / URL",
+      "Tooltip": "Open Stream / URL",
+      "Icon": "icons/actions/link",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/link"
+        }
+      ],
+      "PropertyInspectorPath": "ui/open-url.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.play-pause",
+      "Name": "Play / Pause",
+      "Tooltip": "Play / Pause",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play",
+          "Name": "Stopped"
+        },
+        {
+          "Image": "icons/keys/pause",
+          "Name": "Paused"
+        },
+        {
+          "Image": "icons/keys/play",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.playback-status",
+      "Name": "Playback Status",
+      "Tooltip": "Playback Status",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/triangle-alert",
+          "Name": "Offline"
+        },
+        {
+          "Image": "icons/keys/square",
+          "Name": "Stopped"
+        },
+        {
+          "Image": "icons/keys/pause",
+          "Name": "Paused"
+        },
+        {
+          "Image": "icons/keys/play",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.previous",
+      "Name": "Previous",
+      "Tooltip": "Previous",
+      "Icon": "icons/actions/skip-back",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-back"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.seek-backward",
+      "Name": "Seek Back 10s",
+      "Tooltip": "Seek Back 10s",
+      "Icon": "icons/actions/rewind",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rewind"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.seek-forward",
+      "Name": "Seek Forward 10s",
+      "Tooltip": "Seek Forward 10s",
+      "Icon": "icons/actions/fast-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/fast-forward"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.stop",
+      "Name": "Stop",
+      "Tooltip": "Stop",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.volume-down",
+      "Name": "Volume Down",
+      "Tooltip": "Volume Down",
+      "Icon": "icons/actions/volume-1",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-1"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.vlc.volume-up",
+      "Name": "Volume Up",
+      "Tooltip": "Volume Up",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    }
+  ],
+  "CodePathWin": "bin/vlc.exe",
+  "CodePathMac": "bin/vlc-mac",
+  "CodePathLinux": "bin/vlc-linux"
+}

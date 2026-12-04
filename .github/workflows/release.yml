@@ -1,0 +1,125 @@
+# Bump a plugin's version (its Cargo.toml and manifest.json) and merge to master to ship it: every
+# push builds the plugins that have no <dir>-v<version> release yet, each on the OSes its manifest
+# names, packages one .ndplugin holding all of them (and the Stream Deck package), publishes one
+# release per plugin and tells nervedeck-registry. A released version is never rebuilt.
+# Build-time app credentials are Actions variables (public client ids, never secrets).
+name: release
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      plugins: ${{ steps.plan.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 1000 --json tagName -q '.[].tagName' > tags.txt
+          python3 scripts/release.py plan tags.txt >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.plugins != ''
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: nervedeck-plugins
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nervedeck-plugins
+      - uses: actions/checkout@v4
+        with:
+          repository: NerveDeck/nervedeck-sdk
+          path: nervedeck-sdk
+      - if: matrix.os == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.os == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nervedeck-plugins
+      - name: Build
+        env:
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          NERVEDECK_GOOGLE_TOKEN_URL: ${{ vars.NERVEDECK_GOOGLE_TOKEN_URL }}
+          VOICEMOD_CLIENT_KEY: ${{ vars.VOICEMOD_CLIENT_KEY }}
+          TARGETS: ${{ matrix.targets }}
+          PLUGINS: ${{ matrix.plugins }}
+        run: |
+          packages=$(for p in $PLUGINS; do printf -- '-p %s ' "$p"; done)
+          for t in $TARGETS; do cargo build --release --target "$t" $packages; done
+      - name: Stage
+        env:
+          OS: ${{ matrix.os }}
+          PLUGINS: ${{ matrix.plugins }}
+        run: |
+          for p in $PLUGINS; do
+            case "$OS" in
+              macos)
+                mkdir -p out/universal-apple-darwin/release
+                lipo -create target/{aarch64,x86_64}-apple-darwin/release/$p -output out/universal-apple-darwin/release/$p ;;
+              windows)
+                mkdir -p out/x86_64-pc-windows-msvc/release
+                cp target/x86_64-pc-windows-msvc/release/$p.exe out/x86_64-pc-windows-msvc/release/ ;;
+              linux)
+                mkdir -p out/x86_64-unknown-linux-gnu/release
+                cp target/x86_64-unknown-linux-gnu/release/$p out/x86_64-unknown-linux-gnu/release/ ;;
+            esac
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.os }}
+          path: nervedeck-plugins/out
+
+  publish:
+    needs: [plan, build]
+    # A failed OS holds back only the plugins that need it.
+    if: ${{ !cancelled() && needs.plan.outputs.plugins != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bin-*
+          path: target
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PLUGINS: ${{ needs.plan.outputs.plugins }}
+        run: python3 scripts/release.py publish "$GITHUB_SHA" $PLUGINS
+      - name: Catalog app token
+        id: app
+        if: vars.CATALOG_APP_ID != ''
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.CATALOG_APP_ID }}
+          private-key: ${{ secrets.CATALOG_APP_PRIVATE_KEY }}
+          owner: NerveDeck
+          repositories: nervedeck-registry
+      - name: Tell the catalog
+        if: steps.app.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh api repos/NerveDeck/nervedeck-registry/dispatches -f event_type=plugin-released

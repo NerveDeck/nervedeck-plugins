@@ -1,0 +1,12 @@
+plugin skip-forward #2775be
+action skip-forward skip-forward
+action disc-3 disc-3
+action play play
+action fast-forward fast-forward
+action skip-back skip-back
+key skip-forward skip-forward
+key disc-3 disc-3
+key play play
+key pause pause
+key fast-forward fast-forward
+key skip-back skip-back

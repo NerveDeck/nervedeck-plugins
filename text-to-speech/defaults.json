@@ -1,0 +1,13 @@
+{
+ "rate-dial": {
+  "step": "10"
+ },
+ "speak": {
+  "mode": "stop",
+  "text": "{selection}",
+  "voice": ""
+ },
+ "volume-dial": {
+  "step": "5"
+ }
+}

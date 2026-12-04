@@ -1,0 +1,159 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.soundboard",
+  "Name": "Soundboard",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Play sound files from a key to any output device, or two at once (your headphones and a virtual cable into your mic). Master volume dial; Soundpad on Windows.",
+  "Category": "Soundboard",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/soundboard.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.soundboard.hold",
+      "Name": "Hold to Play",
+      "Tooltip": "Hold to Play",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play",
+          "Name": "Hold to play"
+        },
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "ui/hold.html"
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.master-volume-dial",
+      "Name": "Soundboard Volume",
+      "Tooltip": "Soundboard Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Soundboard Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/master-volume-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.play",
+      "Name": "Play Sound",
+      "Tooltip": "Play Sound",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "PropertyInspectorPath": "ui/play.html"
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.soundpad-pause",
+      "Name": "Soundpad: Pause / Resume",
+      "Tooltip": "Soundpad: Pause / Resume",
+      "Icon": "icons/actions/pause",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/pause"
+        }
+      ],
+      "OS": [
+        "windows"
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.soundpad-play",
+      "Name": "Soundpad: Play Sound",
+      "Tooltip": "Soundpad: Play Sound",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play"
+        }
+      ],
+      "OS": [
+        "windows"
+      ],
+      "PropertyInspectorPath": "ui/soundpad-play.html"
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.soundpad-stop",
+      "Name": "Soundpad: Stop",
+      "Tooltip": "Soundpad: Stop",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ],
+      "OS": [
+        "windows"
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.soundboard.stop-all",
+      "Name": "Stop All Sounds",
+      "Tooltip": "Stop All Sounds",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square"
+        }
+      ]
+    }
+  ],
+  "CodePathWin": "bin/soundboard.exe",
+  "CodePathMac": "bin/soundboard-mac",
+  "CodePathLinux": "bin/soundboard-linux"
+}

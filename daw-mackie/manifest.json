@@ -1,0 +1,381 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.daw-mackie",
+  "Name": "DAW Control (Mackie)",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Control your DAW as a Mackie Control surface: transport, jog wheel, faders, V-Pots, banks, mute / solo / record arm / select, with the DAW's LEDs, fader positions, track names and time display.",
+  "Category": "DAW Control (Mackie)",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/daw-mackie.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.daw-mackie.bank",
+      "Name": "Bank / Track",
+      "Tooltip": "Bank / Track",
+      "Icon": "icons/actions/arrow-right-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/arrow-right-left"
+        }
+      ],
+      "PropertyInspectorPath": "ui/bank.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.bank-scroll-dial",
+      "Name": "Bank / Track Scroll",
+      "Tooltip": "Bank / Track Scroll",
+      "Icon": "icons/actions/arrow-right-left",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/arrow-right-left"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Bank / Track Scroll"
+        }
+      },
+      "PropertyInspectorPath": "ui/bank-scroll-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.button",
+      "Name": "Mackie Button",
+      "Tooltip": "Mackie Button",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Button"
+        },
+        {
+          "Image": "icons/keys/square-check",
+          "Name": "Pressed"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "ui/button.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.cycle",
+      "Name": "Loop",
+      "Tooltip": "Loop",
+      "Icon": "icons/actions/repeat",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Loop Off"
+        },
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Loop On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.fader-dial",
+      "Name": "Fader",
+      "Tooltip": "Fader",
+      "Icon": "icons/actions/sliders-vertical",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sliders-vertical"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Fader"
+        }
+      },
+      "PropertyInspectorPath": "ui/fader-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.fast-forward",
+      "Name": "Fast Forward",
+      "Tooltip": "Fast Forward",
+      "Icon": "icons/actions/fast-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/fast-forward",
+          "Name": "Fast Forward"
+        },
+        {
+          "Image": "icons/keys/fast-forward",
+          "Name": "Forwarding"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.jog-dial",
+      "Name": "Jog Wheel",
+      "Tooltip": "Jog Wheel",
+      "Icon": "icons/actions/disc-3",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/disc-3"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Jog Wheel"
+        }
+      },
+      "PropertyInspectorPath": "ui/jog-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.mute",
+      "Name": "Mute Track",
+      "Tooltip": "Mute Track",
+      "Icon": "icons/actions/volume-x",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2",
+          "Name": "Mute"
+        },
+        {
+          "Image": "icons/keys/volume-x",
+          "Name": "Muted"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.play",
+      "Name": "Play",
+      "Tooltip": "Play",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play",
+          "Name": "Play"
+        },
+        {
+          "Image": "icons/keys/play",
+          "Name": "Playing"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.rec-arm",
+      "Name": "Record Arm Track",
+      "Tooltip": "Record Arm Track",
+      "Icon": "icons/actions/circle-dot",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Arm"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "Armed"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.record",
+      "Name": "Record",
+      "Tooltip": "Record",
+      "Icon": "icons/actions/circle-dot",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle",
+          "Name": "Record"
+        },
+        {
+          "Image": "icons/keys/circle-dot",
+          "Name": "Recording"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.rewind",
+      "Name": "Rewind",
+      "Tooltip": "Rewind",
+      "Icon": "icons/actions/rewind",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rewind",
+          "Name": "Rewind"
+        },
+        {
+          "Image": "icons/keys/rewind",
+          "Name": "Rewinding"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.select",
+      "Name": "Select Track",
+      "Tooltip": "Select Track",
+      "Icon": "icons/actions/square-check",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square-dashed",
+          "Name": "Select"
+        },
+        {
+          "Image": "icons/keys/square-check",
+          "Name": "Selected"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.solo",
+      "Name": "Solo Track",
+      "Tooltip": "Solo Track",
+      "Icon": "icons/actions/headphones",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/headphones",
+          "Name": "Solo"
+        },
+        {
+          "Image": "icons/keys/headphones",
+          "Name": "Solo On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/mute.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.stop",
+      "Name": "Stop",
+      "Tooltip": "Stop",
+      "Icon": "icons/actions/square",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/square",
+          "Name": "Stop"
+        },
+        {
+          "Image": "icons/keys/square",
+          "Name": "Stopped"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.time",
+      "Name": "Time Display",
+      "Tooltip": "Time Display",
+      "Icon": "icons/actions/clock",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/clock"
+        }
+      ],
+      "PropertyInspectorPath": "ui/connection.html"
+    },
+    {
+      "UUID": "com.nervedeck.daw-mackie.vpot-dial",
+      "Name": "V-Pot",
+      "Tooltip": "V-Pot",
+      "Icon": "icons/actions/circle-gauge",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/circle-gauge"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "V-Pot"
+        }
+      },
+      "PropertyInspectorPath": "ui/vpot-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/daw-mackie.exe",
+  "CodePathMac": "bin/daw-mackie-mac",
+  "CodePathLinux": "bin/daw-mackie-linux"
+}

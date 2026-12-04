@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Device</span><select name="device" data-source="devices" data-default="__all__"></select></label>
+  <label class="row"><span>Color (#RRGGBB)</span><input name="color" value="#FF8800" placeholder="#FF8800"></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Device addresses (optional)</span><input name="addresses" data-global placeholder="192.168.1.30"></label>
+  <p class="hint">Hold each device&#x27;s power button for 5–7 seconds until its lights flash, then press Pair devices.</p>
+  <button type="button" data-send="pair">Pair devices</button>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

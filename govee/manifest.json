@@ -1,0 +1,143 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.govee",
+  "Name": "Govee",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Govee lights and light strips: power, brightness, color, color temperature and scenes. Local LAN control, or your Govee API key for other models.",
+  "Category": "Govee",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/govee.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.govee.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.govee.power",
+      "Name": "Power",
+      "Tooltip": "Power",
+      "Icon": "icons/actions/lightbulb",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/lightbulb-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/lightbulb",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/power.html"
+    },
+    {
+      "UUID": "com.nervedeck.govee.scene",
+      "Name": "Scene (API key)",
+      "Tooltip": "Scene (API key)",
+      "Icon": "icons/actions/sparkles",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sparkles"
+        }
+      ],
+      "PropertyInspectorPath": "ui/scene.html"
+    },
+    {
+      "UUID": "com.nervedeck.govee.set-brightness",
+      "Name": "Set Brightness",
+      "Tooltip": "Set Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-brightness.html"
+    },
+    {
+      "UUID": "com.nervedeck.govee.set-color",
+      "Name": "Set Color",
+      "Tooltip": "Set Color",
+      "Icon": "icons/actions/palette",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/palette"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-color.html"
+    },
+    {
+      "UUID": "com.nervedeck.govee.temperature-dial",
+      "Name": "Color Temperature",
+      "Tooltip": "Color Temperature",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Color Temperature"
+        }
+      },
+      "PropertyInspectorPath": "ui/temperature-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/govee.exe",
+  "CodePathMac": "bin/govee-mac",
+  "CodePathLinux": "bin/govee-linux"
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Sensor</span><select name="sensor" data-source="sensors" data-default="auto:cpu-temp"></select></label>
+  <label class="row"><span>Temperature unit</span><select name="unit" data-default="c"><option value="c" selected>°C</option><option value="f">°F</option></select></label>
+  <label class="row"><span>Alert at or above</span><input name="alert" placeholder="Off"></label>
+  <p class="hint">The key turns red when the reading reaches this value (in the sensor&#x27;s unit: °C/°F, RPM, W, %, MB).</p>
+  <label class="row"><span>Name on the key</span><input name="name" placeholder="Automatic"></label>
+  <label class="row"><span>Gauge from</span><input name="min" placeholder="Automatic"></label>
+  <label class="row"><span>Gauge to</span><input name="max" placeholder="Automatic"></label>
+</body>
+</html>

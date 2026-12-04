@@ -1,0 +1,188 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.apple-music",
+  "Name": "Apple Music",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Music app playback, shuffle, repeat, favorites, volume and playlists, with what is playing and its artwork.",
+  "Category": "Apple Music",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/apple-music.exe",
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.apple-music.favorite",
+      "Name": "Favorite Track",
+      "Tooltip": "Favorite Track",
+      "Icon": "icons/actions/heart",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/heart",
+          "Name": "Favorite"
+        },
+        {
+          "Image": "icons/keys/heart",
+          "Name": "Favorited"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.next",
+      "Name": "Next Track",
+      "Tooltip": "Next Track",
+      "Icon": "icons/actions/skip-forward",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-forward"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.now-playing",
+      "Name": "Now Playing",
+      "Tooltip": "Now Playing",
+      "Icon": "icons/actions/music",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/music"
+        }
+      ],
+      "PropertyInspectorPath": "ui/now-playing.html"
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.play-pause",
+      "Name": "Play / Pause",
+      "Tooltip": "Play / Pause",
+      "Icon": "icons/actions/play",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/play",
+          "Name": "Play"
+        },
+        {
+          "Image": "icons/keys/pause",
+          "Name": "Pause"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.play-playlist",
+      "Name": "Play Playlist",
+      "Tooltip": "Play Playlist",
+      "Icon": "icons/actions/list-music",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/list-music"
+        }
+      ],
+      "PropertyInspectorPath": "ui/play-playlist.html"
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.previous",
+      "Name": "Previous Track",
+      "Tooltip": "Previous Track",
+      "Icon": "icons/actions/skip-back",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/skip-back"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.repeat",
+      "Name": "Repeat",
+      "Tooltip": "Repeat",
+      "Icon": "icons/actions/repeat",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Repeat off"
+        },
+        {
+          "Image": "icons/keys/repeat",
+          "Name": "Repeat all"
+        },
+        {
+          "Image": "icons/keys/repeat-1",
+          "Name": "Repeat one"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.shuffle",
+      "Name": "Shuffle",
+      "Tooltip": "Shuffle",
+      "Icon": "icons/actions/shuffle",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/shuffle",
+          "Name": "Shuffle off"
+        },
+        {
+          "Image": "icons/keys/shuffle",
+          "Name": "Shuffle on"
+        }
+      ],
+      "DisableAutomaticStates": true
+    },
+    {
+      "UUID": "com.nervedeck.apple-music.volume-dial",
+      "Name": "Music Volume",
+      "Tooltip": "Music Volume",
+      "Icon": "icons/actions/volume-2",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/volume-2"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Music Volume"
+        }
+      },
+      "PropertyInspectorPath": "ui/volume-dial.html"
+    }
+  ],
+  "CodePathMac": "bin/apple-music-mac"
+}

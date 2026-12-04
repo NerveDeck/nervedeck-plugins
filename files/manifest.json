@@ -1,0 +1,224 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.files",
+  "Name": "Files",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Act on the files selected in Dolphin: convert and resize images, merge PDFs, zip, rename, copy paths.",
+  "Category": "Files",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/files.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.files.convert-image",
+      "Name": "Convert Images",
+      "Tooltip": "Convert Images",
+      "Icon": "icons/actions/image",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/image"
+        }
+      ],
+      "PropertyInspectorPath": "ui/convert-image.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.copy-path",
+      "Name": "Copy Path",
+      "Tooltip": "Copy Path",
+      "Icon": "icons/actions/clipboard-copy",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/clipboard-copy"
+        }
+      ],
+      "PropertyInspectorPath": "ui/copy-path.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.images-to-pdf",
+      "Name": "Images to PDF",
+      "Tooltip": "Images to PDF",
+      "Icon": "icons/actions/file-text",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/file-text"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.files.merge-pdfs",
+      "Name": "Merge PDFs",
+      "Tooltip": "Merge PDFs",
+      "Icon": "icons/actions/combine",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/combine"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.files.move-copy",
+      "Name": "Move or Copy to Folder",
+      "Tooltip": "Move or Copy to Folder",
+      "Icon": "icons/actions/folder-input",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/folder-input"
+        }
+      ],
+      "PropertyInspectorPath": "ui/move-copy.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.new-item",
+      "Name": "New File in Folder",
+      "Tooltip": "New File in Folder",
+      "Icon": "icons/actions/file-plus",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/file-plus"
+        }
+      ],
+      "PropertyInspectorPath": "ui/new-item.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.rename",
+      "Name": "Rename",
+      "Tooltip": "Rename",
+      "Icon": "icons/actions/pencil",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/pencil"
+        }
+      ],
+      "PropertyInspectorPath": "ui/rename.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.resize-image",
+      "Name": "Resize Images",
+      "Tooltip": "Resize Images",
+      "Icon": "icons/actions/scaling",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/scaling"
+        }
+      ],
+      "PropertyInspectorPath": "ui/resize-image.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.rotate-image",
+      "Name": "Rotate Images",
+      "Tooltip": "Rotate Images",
+      "Icon": "icons/actions/rotate-cw",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/rotate-cw"
+        }
+      ],
+      "PropertyInspectorPath": "ui/rotate-image.html"
+    },
+    {
+      "UUID": "com.nervedeck.files.split-pdf",
+      "Name": "Split PDF into Pages",
+      "Tooltip": "Split PDF into Pages",
+      "Icon": "icons/actions/split",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/split"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.files.strip-metadata",
+      "Name": "Remove Image Metadata",
+      "Tooltip": "Remove Image Metadata",
+      "Icon": "icons/actions/eraser",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/eraser"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.files.unzip",
+      "Name": "Unzip",
+      "Tooltip": "Unzip",
+      "Icon": "icons/actions/package-open",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/package-open"
+        }
+      ]
+    },
+    {
+      "UUID": "com.nervedeck.files.zip",
+      "Name": "Zip",
+      "Tooltip": "Zip",
+      "Icon": "icons/actions/archive",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/archive"
+        }
+      ]
+    }
+  ],
+  "CodePathWin": "bin/files.exe",
+  "CodePathMac": "bin/files-mac",
+  "CodePathLinux": "bin/files-linux"
+}

@@ -1,0 +1,15 @@
+{
+ "gauge": {
+  "sensor": "auto:cpu-temp",
+  "unit": "c"
+ },
+ "pair": {
+  "sensor": "auto:cpu-temp",
+  "sensor_b": "auto:gpu-temp",
+  "unit": "c"
+ },
+ "sensor": {
+  "sensor": "auto:cpu-temp",
+  "unit": "c"
+ }
+}

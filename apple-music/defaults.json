@@ -1,0 +1,12 @@
+{
+ "now-playing": {
+  "artwork": true,
+  "press": true
+ },
+ "play-playlist": {
+  "shuffle": false
+ },
+ "volume-dial": {
+  "step": "5"
+ }
+}

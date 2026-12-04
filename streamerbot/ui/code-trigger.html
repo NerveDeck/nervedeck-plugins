@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Trigger</span><input name="trigger" list="trigger-list"></label>
+  <datalist id="trigger-list" data-source="code-triggers"></datalist>
+  <p class="hint">A custom trigger registered by a C# action (CPH.RegisterCustomTrigger).</p>
+  <label class="row"><span>Arguments (optional)</span><input name="args" placeholder="user=somebody; amount=5"></label>
+  <p class="hint">key=value pairs, separated by ; or new lines. The action reads them as %key%.</p>
+  <p class="hint">{selection}, {clipboard}, {app}, {title}, {url}, {date}, {time}, {input:Question}…</p>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Host</span><input name="host" data-global value="127.0.0.1" placeholder="127.0.0.1"></label>
+  <label class="row"><span>Port</span><input name="port" data-global value="8080" placeholder="8080"></label>
+  <label class="row"><span>Password (only if authentication is on)</span><input type="password" data-secret="password" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Kept in this computer&#x27;s credential store.</p>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

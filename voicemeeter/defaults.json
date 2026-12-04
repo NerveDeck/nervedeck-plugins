@@ -1,0 +1,11 @@
+{
+ "bus-gain-dial": {
+  "step": "1"
+ },
+ "macro": {
+  "mode": "push"
+ },
+ "strip-gain-dial": {
+  "step": "1"
+ }
+}

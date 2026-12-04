@@ -1,0 +1,10 @@
+[package]
+name = "youtube"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["oauth"] }
+plugin-kit = { workspace = true, features = ["secrets"] }
+ureq.workspace = true

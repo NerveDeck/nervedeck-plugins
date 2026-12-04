@@ -1,0 +1,15 @@
+[package]
+name = "plugin-keys"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Pressing a keyboard shortcut from a plugin (not a plugin, and not part of the SDK)."
+
+[dependencies]
+nervedeck-sdk.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+evdev = "0.13"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_UI_Input_KeyboardAndMouse"] }

@@ -1,0 +1,26 @@
+{
+ "convert-image": {
+  "format": "png"
+ },
+ "copy-path": {
+  "what": "path"
+ },
+ "move-copy": {
+  "mode": "move"
+ },
+ "new-item": {
+  "kind": "file",
+  "name": "New file.txt"
+ },
+ "rename": {
+  "pattern": "{name}-{n}",
+  "start": "1"
+ },
+ "resize-image": {
+  "mode": "edge",
+  "size": "1920"
+ },
+ "rotate-image": {
+  "angle": "90"
+ }
+}

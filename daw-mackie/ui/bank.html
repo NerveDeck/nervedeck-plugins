@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Move</span><select name="move" data-default="bank-right"><option value="bank-right" selected>Next bank (8 tracks)</option><option value="bank-left">Previous bank (8 tracks)</option><option value="channel-right">Next track</option><option value="channel-left">Previous track</option></select></label>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Port to the DAW (optional on macOS / Linux)</span><input name="output" data-global placeholder="NerveDeck to DAW"></label>
+  <p class="hint">Leave both empty to use NerveDeck&#x27;s own &quot;NerveDeck Mackie&quot; port (pick it as the Mackie Control&#x27;s input and output in the DAW).</p>
+  <label class="row"><span>Port from the DAW (optional on macOS / Linux)</span><input name="input" data-global placeholder="DAW to NerveDeck"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

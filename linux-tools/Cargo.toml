@@ -1,0 +1,18 @@
+[package]
+name = "linux-tools"
+version = "2.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["os-window", "placeholders"] }
+plugin-kit.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+linux-desktop = { path = "../linux-desktop" }
+plugin-keys.workspace = true
+zbus.workspace = true
+# ioctl(I2C_SLAVE) for DDC/CI monitor brightness outside KDE.
+libc = "0.2"

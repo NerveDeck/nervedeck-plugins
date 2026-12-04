@@ -1,0 +1,143 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.hue",
+  "Name": "Philips Hue",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Hue lights, rooms and zones: power, brightness, color temperature, color and scenes.",
+  "Category": "Philips Hue",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/hue.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.hue.brightness-dial",
+      "Name": "Brightness",
+      "Tooltip": "Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Brightness"
+        }
+      },
+      "PropertyInspectorPath": "ui/brightness-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.hue.power",
+      "Name": "Power",
+      "Tooltip": "Power",
+      "Icon": "icons/actions/lightbulb",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/lightbulb-off",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/lightbulb",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/power.html"
+    },
+    {
+      "UUID": "com.nervedeck.hue.scene",
+      "Name": "Scene",
+      "Tooltip": "Scene",
+      "Icon": "icons/actions/sparkles",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sparkles"
+        }
+      ],
+      "PropertyInspectorPath": "ui/scene.html"
+    },
+    {
+      "UUID": "com.nervedeck.hue.set-brightness",
+      "Name": "Set Brightness",
+      "Tooltip": "Set Brightness",
+      "Icon": "icons/actions/sun",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/sun"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-brightness.html"
+    },
+    {
+      "UUID": "com.nervedeck.hue.set-color",
+      "Name": "Set Color",
+      "Tooltip": "Set Color",
+      "Icon": "icons/actions/palette",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/palette"
+        }
+      ],
+      "PropertyInspectorPath": "ui/set-color.html"
+    },
+    {
+      "UUID": "com.nervedeck.hue.temperature-dial",
+      "Name": "Color Temperature",
+      "Tooltip": "Color Temperature",
+      "Icon": "icons/actions/thermometer",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/thermometer"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Color Temperature"
+        }
+      },
+      "PropertyInspectorPath": "ui/temperature-dial.html"
+    }
+  ],
+  "CodePathWin": "bin/hue.exe",
+  "CodePathMac": "bin/hue-mac",
+  "CodePathLinux": "bin/hue-linux"
+}

@@ -1,0 +1,106 @@
+{
+ "app-volume-dial": {
+  "app": "__foreground__",
+  "step": "5"
+ },
+ "app-volume-down": {
+  "app": "__foreground__",
+  "step": "5"
+ },
+ "app-volume-up": {
+  "app": "__foreground__",
+  "step": "5"
+ },
+ "brightness-dial": {
+  "display": "__all__",
+  "step": "5"
+ },
+ "center-window": {
+  "monitor": "current"
+ },
+ "custom-position": {
+  "monitor": "current"
+ },
+ "device-mute": {
+  "device": "__default__",
+  "flow": "output"
+ },
+ "device-volume-dial": {
+  "device": "__default__",
+  "flow": "output",
+  "step": "5"
+ },
+ "fill-display": {
+  "monitor": "current"
+ },
+ "move-app-window": {
+  "monitor": "current",
+  "position": "left-half"
+ },
+ "move-bottom-half": {
+  "monitor": "current"
+ },
+ "move-bottom-left": {
+  "monitor": "current"
+ },
+ "move-bottom-right": {
+  "monitor": "current"
+ },
+ "move-center-third": {
+  "monitor": "current"
+ },
+ "move-left-half": {
+  "monitor": "current"
+ },
+ "move-left-third": {
+  "monitor": "current"
+ },
+ "move-right-half": {
+  "monitor": "current"
+ },
+ "move-right-third": {
+  "monitor": "current"
+ },
+ "move-top-half": {
+  "monitor": "current"
+ },
+ "move-top-left": {
+  "monitor": "current"
+ },
+ "move-top-right": {
+  "monitor": "current"
+ },
+ "ping": {
+  "host": "1.1.1.1"
+ },
+ "radio-toggle": {
+  "radio": "wifi"
+ },
+ "set-app-volume": {
+  "app": "__foreground__",
+  "preset": "75"
+ },
+ "set-audio-device": {
+  "flow": "output"
+ },
+ "set-brightness": {
+  "display": "__all__",
+  "value": "50"
+ },
+ "set-opacity": {
+  "preset": "75"
+ },
+ "system-stats": {
+  "gpu": "auto",
+  "stat": "cpu"
+ },
+ "toggle-app-mute": {
+  "app": "__foreground__"
+ },
+ "toggle-audio-device": {
+  "flow": "output"
+ },
+ "toggle-transparency": {
+  "opacity": "75"
+ }
+}

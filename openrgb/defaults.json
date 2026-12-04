@@ -1,0 +1,10 @@
+{
+ "brightness-dial": {
+  "device": "__all__",
+  "step": "5"
+ },
+ "set-color": {
+  "color": "#FF8800",
+  "device": "__all__"
+ }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="pi.css">
+  <script src="pi.js"></script>
+</head>
+<body>
+  <label class="row"><span>Strip</span><select name="strip" data-default="1"><option value="1" selected>Strip 1</option><option value="2">Strip 2</option><option value="3">Strip 3</option><option value="4">Strip 4</option><option value="5">Strip 5</option><option value="6">Strip 6</option><option value="7">Strip 7</option><option value="8">Strip 8</option></select></label>
+  <p class="hint">The channel strip in the DAW&#x27;s current bank of 8 (Bank / Track moves it).</p>
+  <details>
+  <summary>Connection</summary>
+  <label class="row"><span>Port to the DAW (optional on macOS / Linux)</span><input name="output" data-global placeholder="NerveDeck to DAW"></label>
+  <p class="hint">Leave both empty to use NerveDeck&#x27;s own &quot;NerveDeck Mackie&quot; port (pick it as the Mackie Control&#x27;s input and output in the DAW).</p>
+  <label class="row"><span>Port from the DAW (optional on macOS / Linux)</span><input name="input" data-global placeholder="DAW to NerveDeck"></label>
+  <p class="hint" data-status></p>
+  </details>
+</body>
+</html>

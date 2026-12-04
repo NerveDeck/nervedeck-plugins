@@ -1,0 +1,17 @@
+plugin sliders-vertical #2775be
+action sliders-vertical sliders-vertical
+action volume-x volume-x
+action folder-open folder-open
+action square-mouse-pointer square-mouse-pointer
+action rotate-cw rotate-cw
+action route route
+action app-window app-window
+key sliders-vertical sliders-vertical
+key volume-2 volume-2
+key volume-x volume-x
+key folder-open folder-open
+key square-mouse-pointer square-mouse-pointer
+key rotate-cw rotate-cw
+key circle circle
+key circle-dot circle-dot
+key app-window app-window

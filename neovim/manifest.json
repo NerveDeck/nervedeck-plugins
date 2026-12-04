@@ -1,0 +1,137 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.neovim",
+  "Name": "Neovim",
+  "Version": "2.0.0.0",
+  "Author": "NerveDeck",
+  "Description": "Run Ex commands and Lua in Neovim, save all, switch buffers on a dial, toggle options and see the mode and file, over Neovim's own RPC API.",
+  "Category": "Neovim",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/plugin",
+  "SDKVersion": 2,
+  "CodePath": "bin/neovim.exe",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [
+    {
+      "UUID": "com.nervedeck.neovim.buffers-dial",
+      "Name": "Switch Buffer",
+      "Tooltip": "Switch Buffer",
+      "Icon": "icons/actions/files",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/files"
+        }
+      ],
+      "Encoder": {
+        "layout": "$B1",
+        "TriggerDescription": {
+          "Rotate": "Switch Buffer"
+        }
+      },
+      "PropertyInspectorPath": "ui/buffers-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.neovim.command",
+      "Name": "Run Command",
+      "Tooltip": "Run Command",
+      "Icon": "icons/actions/terminal",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/terminal"
+        }
+      ],
+      "PropertyInspectorPath": "ui/command.html"
+    },
+    {
+      "UUID": "com.nervedeck.neovim.lua",
+      "Name": "Run Lua",
+      "Tooltip": "Run Lua",
+      "Icon": "icons/actions/code",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/code"
+        }
+      ],
+      "PropertyInspectorPath": "ui/lua.html"
+    },
+    {
+      "UUID": "com.nervedeck.neovim.save-all",
+      "Name": "Save All",
+      "Tooltip": "Save All",
+      "Icon": "icons/actions/save",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/save"
+        }
+      ],
+      "PropertyInspectorPath": "ui/buffers-dial.html"
+    },
+    {
+      "UUID": "com.nervedeck.neovim.status",
+      "Name": "Mode and File",
+      "Tooltip": "Mode and File",
+      "Icon": "icons/actions/file-code",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/file-code"
+        }
+      ],
+      "PropertyInspectorPath": "ui/status.html"
+    },
+    {
+      "UUID": "com.nervedeck.neovim.toggle-option",
+      "Name": "Toggle Option",
+      "Tooltip": "Toggle Option",
+      "Icon": "icons/actions/toggle-left",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "icons/keys/toggle-left",
+          "Name": "Off"
+        },
+        {
+          "Image": "icons/keys/toggle-right",
+          "Name": "On"
+        }
+      ],
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "ui/toggle-option.html"
+    }
+  ],
+  "CodePathWin": "bin/neovim.exe",
+  "CodePathMac": "bin/neovim-mac",
+  "CodePathLinux": "bin/neovim-linux"
+}
