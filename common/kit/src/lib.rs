@@ -35,6 +35,11 @@ impl Show {
     pub fn value(value: impl Into<String>) -> Self {
         Show { value: Some(value.into()), ..Default::default() }
     }
+    /// Name what the value is of (a dial's title, next to its number).
+    pub fn titled(mut self, title: impl Into<String>) -> Self {
+        self.title = Some(title.into());
+        self
+    }
     /// A dial's percentage: the number and the bar.
     pub fn percent(level: f64) -> Self {
         Show { value: Some(format!("{:.0}%", level)), level: Some(level.clamp(0.0, 100.0)), ..Default::default() }

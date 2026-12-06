@@ -209,6 +209,17 @@ pub fn set_app_volume(t: &Target, pct: f64) -> Result<usize> {
     Ok(list.len())
 }
 
+/// What a per-app dial shows: the first matching stream's app name, volume and mute.
+pub struct AppState {
+    pub name: String,
+    pub volume: i64,
+    pub muted: bool,
+}
+
+pub fn app_state(t: &Target) -> Result<Option<AppState>> {
+    Ok(target_streams(t)?.into_iter().next().map(|s| AppState { name: s.label, volume: s.volume, muted: s.muted }))
+}
+
 pub fn app_volume(t: &Target) -> Result<Option<i64>> {
     Ok(target_streams(t)?.first().map(|s| s.volume))
 }
@@ -218,10 +229,6 @@ pub fn adjust_app_volume(t: &Target, delta: f64) -> Result<Option<i64>> {
     let target = (current as f64 + delta).clamp(0.0, 100.0);
     set_app_volume(t, target)?;
     Ok(Some(target as i64))
-}
-
-pub fn app_mute(t: &Target) -> Result<Option<bool>> {
-    Ok(target_streams(t)?.first().map(|s| s.muted))
 }
 
 pub fn toggle_app_mute(t: &Target) -> Result<Option<bool>> {

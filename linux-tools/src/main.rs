@@ -339,14 +339,52 @@ mod app {
                 Some(_) => Ok(()),
                 None => Err(Error::msg(no_stream(s))),
             })
-            .show(POLL, |s| Ok(Show::percent(resolve_app(s).ok().and_then(|t| audio::app_volume(&t).ok().flatten()).unwrap_or(0) as f64)))
+            .show(POLL, |s| {
+                let state = resolve_app(s).ok().and_then(|t| audio::app_state(&t).ok().flatten());
+                let title = nervedeck_sdk::fit(app_title(s, state.as_ref().map(|a| a.name.as_str())), 12);
+                Ok(match state {
+                    Some(a) if a.muted => Show { value: Some("Muted".into()), ..Show::percent(a.volume as f64) },
+                    Some(a) => Show::percent(a.volume as f64),
+                    // Nothing playing: the bar is empty and the title still says whose volume it would be.
+                    None => Show { level: Some(0.0), ..Show::value("—") },
+                }
+                .titled(title))
+            })
+    }
+
+    /// The name of the app a per-app action works on: the picked app, or the focused window's.
+    /// A desktop entry's name ("Firefox Web Browser" reads better than "firefox"), else the
+    /// stream's own name, else the class.
+    fn app_title(inputs: &Value, stream: Option<&str>) -> String {
+        match inputs["app"].as_str() {
+            Some(a) if !a.is_empty() && a != "__foreground__" => stream.map(str::to_string).unwrap_or_else(|| a.to_string()),
+            _ => match wm::active() {
+                Ok(w) => linux_desktop::apps::find(&w.desktop_file, &w.app).map(|e| e.name).or_else(|| stream.map(str::to_string)).unwrap_or(w.app),
+                Err(_) => stream.unwrap_or("App Volume").to_string(),
+            },
+        }
     }
 
     fn device_volume_dial() -> Act {
         Act::default()
             .press(|s| audio::toggle_device_mute(is_input(s), &str_input(s, "device")).map(|_| ()))
             .turn(|s, ticks| audio::adjust_device_volume(is_input(s), &str_input(s, "device"), step(s) * ticks as f64).map(|_| ()))
-            .show(POLL, |s| Ok(Show::percent(audio::device_volume(is_input(s), &str_input(s, "device"))? as f64)))
+            .show(POLL, |s| {
+                let (input, id) = (is_input(s), str_input(s, "device"));
+                let volume = audio::device_volume(input, &id)?;
+                // The picked device's name; "Output" / "Microphone" for whatever is the default now.
+                let title = if id.is_empty() || id == audio::DEFAULT_DEVICE {
+                    (if input { "Microphone" } else { "Output" }).to_string()
+                } else {
+                    let name = audio::devices(input).ok().and_then(|l| l.into_iter().find(|d| d.id == id)).map(|d| d.name);
+                    nervedeck_sdk::fit(name.unwrap_or_else(|| id.clone()), 12)
+                };
+                Ok(match audio::device_muted(input, &id) {
+                    Ok(true) => Show { value: Some("Muted".into()), ..Show::percent(volume as f64) },
+                    _ => Show::percent(volume as f64),
+                }
+                .titled(title))
+            })
     }
 
     fn set_audio_device() -> Act {
@@ -400,7 +438,17 @@ mod app {
     fn brightness_dial() -> Act {
         Act::default()
             .turn(|s, ticks| set_brightness(s, brightness_first(s)? + number(s, "step").filter(|v| *v > 0.0).unwrap_or(5.0) * ticks as f64))
-            .show(Duration::from_secs(5), |s| Ok(Show::percent(brightness_first(s)?)))
+            .show(Duration::from_secs(5), |s| {
+                // One display is named; "All displays" is just "Brightness".
+                let title = match brightness_targets(s)?.as_slice() {
+                    [one] if s["display"].as_str().is_some_and(|d| d != BRIGHTNESS_ALL && !d.is_empty()) => {
+                        let name = brightness::monitors().ok().and_then(|m| m.into_iter().find(|m| &m.id == one)).map(|m| m.name);
+                        nervedeck_sdk::fit(name.unwrap_or_else(|| one.clone()), 12)
+                    }
+                    _ => "Brightness".to_string(),
+                };
+                Ok(Show::percent(brightness_first(s)?).titled(title))
+            })
     }
 
     // ── System ──────────────────────────────────────────────────────────────
@@ -555,7 +603,12 @@ mod app {
             .action("app-volume-down", app_volume_key(-1.0))
             .action(
                 "toggle-app-mute",
-                Act::default().press(toggle_app_mute).show(POLL, |s| Ok(Show::state(resolve_app(s).ok().and_then(|t| audio::app_mute(&t).ok().flatten()).unwrap_or(false)))),
+                Act::default().press(toggle_app_mute).show(POLL, |s| {
+                    let state = resolve_app(s).ok().and_then(|t| audio::app_state(&t).ok().flatten());
+                    // The key says whose sound it mutes, which is what "Current Window" can't.
+                    let title = nervedeck_sdk::fit(app_title(s, state.as_ref().map(|a| a.name.as_str())), 10);
+                    Ok(Show { title: Some(title), ..Show::state(state.is_some_and(|a| a.muted)) })
+                }),
             )
             .action("app-volume-dial", app_volume_dial())
             .action(

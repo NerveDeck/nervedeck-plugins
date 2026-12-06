@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.nervedeck.linux-tools",
   "Name": "Linux Tools",
-  "Version": "2.0.0.0",
+  "Version": "2.0.1.0",
   "Author": "NerveDeck",
   "Description": "Window management, workspaces, per-app volume, audio devices and system actions for GNOME and KDE Plasma.",
   "Category": "Linux Tools",
