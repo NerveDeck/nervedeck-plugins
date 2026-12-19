@@ -32,8 +32,9 @@ jobs:
       - name: No credentials baked in at build time
         run: scripts/check_no_baked_credentials.sh
       - run: cargo test --workspace
-      - name: Licenses of the dependency tree
-        uses: EmbarkStudios/cargo-deny-action@v2
+      # Run natively, not in the cargo-deny container: the SDK is a path dependency outside this checkout.
+      - uses: taiki-e/install-action@v2
         with:
-          manifest-path: nervedeck-plugins/Cargo.toml
-          command: check licenses sources
+          tool: cargo-deny
+      - name: Licenses and sources of the dependency tree (deny.toml)
+        run: cargo deny check licenses sources
