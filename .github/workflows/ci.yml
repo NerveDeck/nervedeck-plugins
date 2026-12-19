@@ -29,4 +29,12 @@ jobs:
         with:
           workspaces: nervedeck-plugins
       - run: python3 scripts/release.py check
+      - name: No credentials baked in at build time
+        run: scripts/check_no_baked_credentials.sh
       - run: cargo test --workspace
+      # Run natively, not in the cargo-deny container: the SDK is a path dependency outside this checkout.
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - name: Licenses and sources of the dependency tree (deny.toml)
+        run: cargo deny check licenses sources

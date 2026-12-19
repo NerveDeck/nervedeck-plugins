@@ -1,6 +1,7 @@
 [package]
 name = "plugin-keys"
 version = "1.0.0"
+license = "AGPL-3.0-or-later"
 edition = "2021"
 publish = false
 description = "Pressing a keyboard shortcut from a plugin (not a plugin, and not part of the SDK)."

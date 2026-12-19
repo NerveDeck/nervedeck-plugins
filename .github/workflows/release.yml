@@ -2,7 +2,7 @@
 # push builds the plugins that have no <dir>-v<version> release yet, each on the OSes its manifest
 # names, packages one .ndplugin holding all of them (and the Stream Deck package), publishes one
 # release per plugin and tells nervedeck-registry. A released version is never rebuilt.
-# Build-time app credentials are Actions variables (public client ids, never secrets).
+# No credentials are baked in at build time: plugins that talk to a web service take the user's own.
 name: release
 on:
   push:
@@ -60,9 +60,6 @@ jobs:
           workspaces: nervedeck-plugins
       - name: Build
         env:
-          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
-          NERVEDECK_GOOGLE_TOKEN_URL: ${{ vars.NERVEDECK_GOOGLE_TOKEN_URL }}
-          VOICEMOD_CLIENT_KEY: ${{ vars.VOICEMOD_CLIENT_KEY }}
           TARGETS: ${{ matrix.targets }}
           PLUGINS: ${{ matrix.plugins }}
         run: |

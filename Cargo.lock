@@ -3643,15 +3643,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "voicemod"
-version = "2.0.0"
-dependencies = [
- "nervedeck-sdk",
- "plugin-kit",
- "tungstenite 0.24.0",
-]
-
-[[package]]
 name = "walkdir"
 version = "2.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4402,7 +4393,7 @@ dependencies = [
 
 [[package]]
 name = "youtube"
-version = "2.0.0"
+version = "3.0.0"
 dependencies = [
  "nervedeck-sdk",
  "plugin-kit",
