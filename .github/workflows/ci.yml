@@ -29,4 +29,11 @@ jobs:
         with:
           workspaces: nervedeck-plugins
       - run: python3 scripts/release.py check
+      - name: No credentials baked in at build time
+        run: scripts/check_no_baked_credentials.sh
       - run: cargo test --workspace
+      - name: Licenses of the dependency tree
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: nervedeck-plugins/Cargo.toml
+          command: check licenses sources

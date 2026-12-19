@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["web-requests", "ytmusic", "youtube", "streamerbot", "streamlabs", "voicemod", "vlc", "sd-devices", "coding-agents", "daw-mackie", "midi", "voicemeeter", "soundboard", "slides", "apple-music", "clocks", "docker", "elgato-lights", "files", "finance", "game-launcher", "govee", "hardware-monitor", "hue", "lifx", "linux-tools", "nanoleaf", "neovim", "now-playing", "obs", "openrgb", "speedtest", "text-to-speech", "toolbox", "usb-camera", "weather", "wled", "common/keys", "common/kit"]
+members = ["web-requests", "ytmusic", "youtube", "streamerbot", "streamlabs", "vlc", "sd-devices", "coding-agents", "daw-mackie", "midi", "voicemeeter", "soundboard", "slides", "apple-music", "clocks", "docker", "elgato-lights", "files", "finance", "game-launcher", "govee", "hardware-monitor", "hue", "lifx", "linux-tools", "nanoleaf", "neovim", "now-playing", "obs", "openrgb", "speedtest", "text-to-speech", "toolbox", "usb-camera", "weather", "wled", "common/keys", "common/kit"]
 
 [workspace.dependencies]
 sha2 = "0.10"

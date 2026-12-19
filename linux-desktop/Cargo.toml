@@ -1,6 +1,7 @@
 [package]
 name = "linux-desktop"
 version = "0.3.0"
+license = "AGPL-3.0-or-later"
 edition = "2021"
 publish = false
 description = "KDE Plasma / GNOME window commands and desktop entry icons shared by the Linux plugins (not a plugin); a layer over nervedeck_sdk::os::linux."

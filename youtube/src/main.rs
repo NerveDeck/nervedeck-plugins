@@ -23,8 +23,8 @@ static SIGNING_IN: AtomicBool = AtomicBool::new(false);
 
 /// Google sign-in through the browser (PKCE on a loopback port); answers the channel's name.
 fn sign_in() -> Result<String> {
-    if yt::client_id().is_empty() || yt::token_url().is_empty() {
-        return Err(Error::msg("This build has no Google app for YouTube: enter your own app's client ID and secret"));
+    if !yt::has_own_app() {
+        return Err(Error::msg("Enter your Google app's client ID and secret under Connection"));
     }
     // offline + consent: Google returns a refresh token only when asked for it this way.
     yt::auth().authorize_pkce(AUTH_URL, SCOPE, REDIRECT_PORT, &[("access_type", "offline"), ("prompt", "consent")])?;

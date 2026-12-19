@@ -1,10 +1,10 @@
 //! YouTube Data API v3 with the user's Google sign-in.
 //!
-//! Google's token endpoint wants a client secret even for desktop apps using PKCE. No secret is
-//! shipped in the plugin: with our app, code exchange and refresh go through our website
-//! (NERVEDECK_GOOGLE_TOKEN_URL, baked in at build time), which adds the secret server-side. A user
-//! with their own Google app enters its id and secret in the settings page; the secret, like the
-//! sign-in, is kept in the OS credential store.
+//! NerveDeck ships no Google app: the user creates their own (a Google Cloud "Desktop app" OAuth
+//! client with the YouTube Data API enabled) and enters its client ID and secret under Connection.
+//! Google's token endpoint wants the secret even for desktop apps using PKCE, so both are required.
+//! Code exchange and refresh go straight to Google. The secret, like the sign-in, is kept in the OS
+//! credential store; the client ID is a plugin global.
 
 use nervedeck_sdk::oauth::OAuth;
 use plugin_kit::{Error, Result, Value};
@@ -13,25 +13,23 @@ use std::time::Duration;
 const GOOGLE_TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
 const BASE: &str = "https://www.googleapis.com/youtube/v3";
 
-/// The user's own Google app's secret, if they entered one.
-fn own_secret() -> String {
+/// The user's own Google app's secret.
+pub fn client_secret() -> String {
     nervedeck_sdk::secrets::get("GOOGLE_CLIENT_SECRET").unwrap_or_default()
 }
 
+/// The user's own Google app's client ID.
 pub fn client_id() -> String {
-    Some(plugin_kit::global("client_id")).filter(|id| !id.is_empty()).unwrap_or_else(|| option_env!("GOOGLE_CLIENT_ID").unwrap_or("").to_string())
+    plugin_kit::global("client_id").trim().to_string()
 }
 
-/// Where tokens are exchanged: Google directly for the user's own app, else our proxy.
-pub fn token_url() -> String {
-    if !own_secret().is_empty() {
-        return GOOGLE_TOKEN_URL.into();
-    }
-    option_env!("NERVEDECK_GOOGLE_TOKEN_URL").unwrap_or("").into()
+/// Both halves of the user's own Google app are set.
+pub fn has_own_app() -> bool {
+    !client_id().is_empty() && !client_secret().is_empty()
 }
 
 pub fn auth() -> OAuth {
-    OAuth::new(&token_url(), &client_id()).with_secret(&own_secret())
+    OAuth::new(GOOGLE_TOKEN_URL, &client_id()).with_secret(&client_secret())
 }
 
 fn api_error(code: u16, body: &Value) -> Error {
@@ -49,6 +47,9 @@ fn api_error(code: u16, body: &Value) -> Error {
 
 /// One API call; a 401 refreshes the sign-in and retries once.
 pub fn call(method: &str, path: &str, body: Option<Value>) -> Result<Value> {
+    if !has_own_app() {
+        return Err(Error::msg("Enter your Google app's client ID and secret under Connection"));
+    }
     let auth = auth();
     for attempt in 0..2 {
         let token = if attempt == 0 { auth.access_token()? } else { auth.refresh()?["access_token"].as_str().unwrap_or("").to_string() };

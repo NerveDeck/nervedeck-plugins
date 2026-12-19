@@ -14,21 +14,30 @@ Start and stop streams with the OBS plugin.
 
 ## Setup
 
-Under Connection in any key's settings, **Sign in** opens Google's sign-in page; choose the account that owns your channel and allow NerveDeck
-to view your YouTube account.
-If you use your own Google Cloud app (type Desktop, YouTube Data API enabled), enter its client ID
-and secret there first. The secret and your sign-in are kept in this computer's credential store
-(macOS Keychain, Windows Credential Manager, Linux Secret Service); the client ID stays in
-NerveDeck's plugin data folder.
+NerveDeck has no Google app of its own, so the plugin uses yours. Create it once (free):
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project.
+2. **APIs & Services → Library:** enable the **YouTube Data API v3**.
+3. **APIs & Services → OAuth consent screen:** choose **External**, fill in the app name and your
+   email, and add yourself as a test user.
+4. **APIs & Services → Credentials → Create credentials → OAuth client ID**, type **Desktop app**.
+5. Copy the client ID and client secret into **Connection** in any YouTube key's settings, then press
+   **Sign in** and allow read-only access to your channel.
+
+The secret and your sign-in are kept in this computer's credential store (macOS Keychain, Windows
+Credential Manager, Linux Secret Service); the client ID stays in NerveDeck's plugin data folder.
+
+An app left in **Testing** on the consent screen gets refresh tokens that Google expires after 7 days,
+so you would sign in again every week. Setting the app to **In production** (Publishing status on the
+consent screen) avoids that; Google may show an "unverified app" warning on your own sign-in, which you
+can accept for an app you made yourself.
+
+On Windows and macOS you can instead install Elgato's YouTube plugin for Stream Deck from a file;
+NerveDeck runs Stream Deck plugins.
 
 ## How it works
 
-The YouTube Data API with your Google sign-in. Every call counts against YouTube's daily API quota,
-so the live keys refresh once a minute and Channel Stats every 10 minutes (one read per channel,
-shared by its keys).
-
-No client secret ships in the plugin. With NerveDeck's Google app, the code exchange and token
-refresh go to the NerveDeck website (`NERVEDECK_GOOGLE_TOKEN_URL`, set at build time), which must:
-accept the same form POST as `https://oauth2.googleapis.com/token` (`grant_type`, `code`,
-`redirect_uri`, `code_verifier`, `client_id`, or `refresh_token`), add `client_secret`, forward it to
-Google and return Google's JSON reply unchanged.
+The YouTube Data API with your Google sign-in. Every call counts against your Google app's daily API
+quota, so the live keys refresh once a minute and Channel Stats every 10 minutes (one read per channel,
+shared by its keys). Sign-in uses PKCE on a loopback port (`127.0.0.1:47812`); code exchange and token
+refresh go straight to `https://oauth2.googleapis.com/token`.

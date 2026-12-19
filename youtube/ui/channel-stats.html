@@ -10,9 +10,9 @@
   <label class="row"><span>Show</span><select name="stat" data-default="subscribers"><option value="subscribers" selected>Subscribers</option><option value="views">Total views</option><option value="videos">Videos</option></select></label>
   <details>
   <summary>Connection</summary>
-  <label class="row"><span>Your Google app&#x27;s client ID (optional)</span><input name="client_id" data-global placeholder="leave empty to use NerveDeck&#x27;s"></label>
-  <label class="row"><span>Your Google app&#x27;s client secret (optional)</span><input type="password" data-secret="client_secret" placeholder="Leave empty to keep the saved one"></label>
-  <p class="hint">Only for your own Google Cloud app (type Desktop, YouTube Data API enabled). Kept in this computer&#x27;s credential store.</p>
+  <label class="row"><span>Your Google app&#x27;s client ID</span><input name="client_id" data-global placeholder="…apps.googleusercontent.com"></label>
+  <label class="row"><span>Your Google app&#x27;s client secret</span><input type="password" data-secret="client_secret" placeholder="Leave empty to keep the saved one"></label>
+  <p class="hint">Required: NerveDeck has no Google app of its own. Create one in Google Cloud (type Desktop, YouTube Data API enabled); the plugin&#x27;s readme has the steps. The secret is kept in this computer&#x27;s credential store.</p>
   <p class="hint">Press Sign in: your browser asks you to allow read-only access to your channel.</p>
   <button type="button" data-send="connect">Sign in</button>
   <p class="hint" data-status></p>

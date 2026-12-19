@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.nervedeck.youtube",
   "Name": "YouTube",
-  "Version": "2.0.0.0",
+  "Version": "3.0.0.0",
   "Author": "NerveDeck",
   "Description": "YouTube live viewers, channel stats and the Studio live dashboard (read-only sign-in).",
   "Category": "YouTube",
