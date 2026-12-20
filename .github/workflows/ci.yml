@@ -88,4 +88,4 @@ jobs:
       - name: cargo test (this OS's plugins)
         env:
           PLUGINS: ${{ matrix.plugins }}
-        run: cargo test $(for p in $PLUGINS; do printf -- '-p %s ' "$p"; done)
+        run: cargo test --no-fail-fast $(for p in $PLUGINS; do printf -- '-p %s ' "$p"; done)

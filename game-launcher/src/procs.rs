@@ -221,10 +221,14 @@ mod tests {
 
     #[test]
     fn owners() {
-        assert!(!safe_dir(Path::new("/")));
-        assert!(!safe_dir(Path::new("/opt")));
+        // Absolute on each OS: "/opt/..." has no drive letter, so on Windows it isn't absolute.
+        let root = Path::new(if cfg!(windows) { r"C:\" } else { "/" });
+        assert!(!safe_dir(root));
+        if !cfg!(windows) {
+            assert!(!safe_dir(Path::new("/opt")));
+        }
         assert!(!safe_dir(Path::new("relative/dir/x")));
-        assert!(safe_dir(Path::new("/opt/games/celeste")));
+        assert!(safe_dir(&root.join("opt/games/celeste")));
         if let Some(h) = std::env::var_os("HOME").filter(|_| !cfg!(windows)) {
             let h = PathBuf::from(h);
             assert!(!safe_dir(&h), "the home folder never owns processes");
