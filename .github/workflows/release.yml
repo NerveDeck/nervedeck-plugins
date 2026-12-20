@@ -23,7 +23,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       plugins: ${{ steps.plan.outputs.plugins }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,10 +43,10 @@ jobs:
         shell: bash
         working-directory: nervedeck-plugins
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: nervedeck-plugins
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: NerveDeck/nervedeck-sdk
           path: nervedeck-sdk
@@ -83,7 +83,7 @@ jobs:
                 cp target/x86_64-unknown-linux-gnu/release/$p out/x86_64-unknown-linux-gnu/release/ ;;
             esac
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bin-${{ matrix.os }}
           path: nervedeck-plugins/out
@@ -96,8 +96,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: bin-*
           path: target
@@ -109,7 +109,7 @@ jobs:
       - name: Catalog app token
         id: app
         if: vars.CATALOG_APP_ID != ''
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v2
         with:
           app-id: ${{ vars.CATALOG_APP_ID }}
           private-key: ${{ secrets.CATALOG_APP_PRIVATE_KEY }}
