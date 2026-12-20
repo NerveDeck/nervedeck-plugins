@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run; runs on master always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: nervedeck-plugins
@@ -28,6 +34,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: nervedeck-plugins
+          save-if: ${{ github.ref == 'refs/heads/master' }}
       - run: python3 scripts/release.py check
       - name: No credentials baked in at build time
         run: scripts/check_no_baked_credentials.sh
@@ -38,3 +45,47 @@ jobs:
           tool: cargo-deny
       - name: Licenses and sources of the dependency tree (deny.toml)
         run: cargo deny check licenses sources
+
+  # Windows and macOS: every plugin whose manifest names that OS is tested there, the same set the
+  # release builds (scripts/release.py plan with no released tags), so a break shows up in the pull
+  # request instead of at release time. Linux is the test job above.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 scripts/release.py plan /dev/null | sed -n 's/^matrix=//p' |
+            jq -c '{include: [.include[] | select(.os != "linux")]}' | sed 's/^/matrix=/' >> "$GITHUB_OUTPUT"
+
+  test-os:
+    needs: plan
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: nervedeck-plugins
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nervedeck-plugins
+      - uses: actions/checkout@v4
+        with:
+          repository: NerveDeck/nervedeck-sdk
+          path: nervedeck-sdk
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nervedeck-plugins
+          save-if: ${{ github.ref == 'refs/heads/master' }}
+      - name: cargo test (this OS's plugins)
+        env:
+          PLUGINS: ${{ matrix.plugins }}
+        run: cargo test --no-fail-fast $(for p in $PLUGINS; do printf -- '-p %s ' "$p"; done)
