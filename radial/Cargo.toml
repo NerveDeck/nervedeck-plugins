@@ -1,0 +1,36 @@
+[package]
+name = "radial"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "=2.6.3", features = [] }
+
+[dependencies]
+nervedeck-sdk = { workspace = true, features = ["os-window", "os-pointer"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { workspace = true }
+# `custom-protocol`: the page is inside the binary (what the Tauri command line switches on for a release).
+tauri = { version = "=2.11.5", features = ["custom-protocol", "macos-private-api"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.18"
+gdkx11 = "0.18"
+webkit2gtk = "2.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSGeometry", "NSArray"] }
+objc2-app-kit = { version = "0.3", features = ["NSEvent", "NSResponder", "NSScreen", "NSWindow", "NSPanel"] }

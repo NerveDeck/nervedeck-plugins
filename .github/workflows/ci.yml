@@ -25,11 +25,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: nervedeck-plugins
-      - uses: actions/checkout@v7
-        with:
-          repository: NerveDeck/nervedeck-sdk
-          path: nervedeck-sdk
-      - run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config
+      # The branch of the same name when the SDK has one: a change to both is tested together.
+      - name: Check out the SDK
+        working-directory: .
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          sdk=https://github.com/NerveDeck/nervedeck-sdk
+          git clone -q --depth 1 --branch "$BRANCH" "$sdk" nervedeck-sdk || git clone -q --depth 1 "$sdk" nervedeck-sdk
+      - run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -39,6 +43,7 @@ jobs:
       - name: No credentials baked in at build time
         run: scripts/check_no_baked_credentials.sh
       - run: cargo test --workspace
+      - run: node --test radial/web-test/
       # Run natively, not in the cargo-deny container: the SDK is a path dependency outside this checkout.
       - uses: taiki-e/install-action@v2
         with:
@@ -76,10 +81,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: nervedeck-plugins
-      - uses: actions/checkout@v7
-        with:
-          repository: NerveDeck/nervedeck-sdk
-          path: nervedeck-sdk
+      # The branch of the same name when the SDK has one: a change to both is tested together.
+      - name: Check out the SDK
+        working-directory: .
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          sdk=https://github.com/NerveDeck/nervedeck-sdk
+          git clone -q --depth 1 --branch "$BRANCH" "$sdk" nervedeck-sdk || git clone -q --depth 1 "$sdk" nervedeck-sdk
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:

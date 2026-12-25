@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.nervedeck.radial",
+  "Name": "Radial Menu",
+  "Version": "0.1.0.0",
+  "Author": "NerveDeck",
+  "Description": "A ring of actions at your mouse pointer, opened with a shortcut.",
+  "Icon": "icons/app-icon",
+  "SDKVersion": 2,
+  "CodePath": "bin/radial.exe",
+  "CodePathWin": "bin/radial.exe",
+  "CodePathMac": "bin/radial-mac",
+  "CodePathLinux": "bin/radial-linux",
+  "OS": [
+    {
+      "Platform": "linux",
+      "MinimumVersion": "1"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Actions": [],
+  "Devices": {
+    "HostLayouts": [
+      "radial"
+    ],
+    "OnDemand": true
+  }
+}

@@ -1,0 +1,350 @@
+/* One look: black, hairline outlines, white icons and one accent. It is drawn over anything, so what has to be
+   read brings its own dark. Sizes the page's rules need too come from ring.js (--distance, --slot, --room). */
+:root {
+  --surface: #000;
+  --raised: #141414;
+  --line: rgb(255 255 255 / 0.18);
+  --text: rgb(255 255 255 / 0.92);
+  --quiet: rgb(255 255 255 / 0.55);
+  --accent: #6ce39a;
+  --problem: #ff8a7a;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+  font: 600 13px/1.25 system-ui, "Segoe UI", sans-serif;
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#menu {
+  position: absolute;
+  inset: 0;
+}
+
+/* A point: everything is placed around it. It stays far enough from the edges for all of the ring. */
+.ring {
+  position: absolute;
+  left: clamp(var(--room), var(--at-x), 100% - var(--room));
+  top: clamp(var(--room), var(--at-y), 100% - var(--room));
+  width: 0;
+  height: 0;
+}
+
+/* The dark the ring lies on. */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: -220px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.46), rgb(0 0 0 / 0.4) 45%, rgb(0 0 0 / 0.22) 68%, rgb(0 0 0 / 0.07) 86%, transparent);
+}
+
+/* ── A slot ── */
+
+.slot {
+  position: absolute;
+  left: calc(var(--x) * var(--distance) - var(--slot) / 2);
+  top: calc(var(--y) * var(--distance) - var(--slot) / 2);
+  width: var(--slot);
+  height: var(--slot);
+  transition: transform 120ms var(--ease);
+}
+
+.slot.on {
+  transform: translate(calc(var(--x) * 6px), calc(var(--y) * 6px));
+}
+
+.down .slot.on .disc {
+  transform: scale(0.93);
+}
+
+.slot[data-kind="empty"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2.5px);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+
+.disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px rgb(0 0 0 / 0.4);
+  transition: transform 80ms ease, background-color 100ms ease;
+}
+
+.on .disc {
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 4px 14px rgb(0 0 0 / 0.4);
+}
+
+/* A folder has something behind it. */
+.slot[data-kind="folder"] .disc::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.on[data-kind="folder"] .disc::before {
+  border-color: var(--accent);
+}
+
+.error .disc {
+  box-shadow: inset 0 0 0 1.5px var(--problem), 0 4px 14px rgb(0 0 0 / 0.4);
+}
+
+.busy .icon {
+  opacity: 0.4;
+}
+
+/* ── An icon: in a slot, and in the middle for a dial ── */
+
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.icon.letter {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.icon img:not([src]) {
+  visibility: hidden;
+}
+
+/* A picture's corners stay inside the round place. */
+.icon > img {
+  width: 66%;
+  height: 66%;
+  object-fit: contain;
+}
+
+.icon.glyph > img {
+  width: 48%;
+  height: 48%;
+}
+
+.icon > .clip {
+  position: relative;
+  width: 66%;
+  max-height: 66%;
+  overflow: hidden;
+}
+
+.clip > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+
+.icon[data-mode="cover"] > img,
+.icon[data-mode="cover"] > .clip {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+/* How far a dial is turned: around its slot, from the lower left to the lower right. */
+.level,
+.scale {
+  --arc: 280deg;
+  --width: 3px;
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from calc(180deg + (360deg - var(--arc)) / 2),
+    var(--accent) calc(var(--part) * var(--arc)),
+    var(--line) 0 var(--arc),
+    transparent 0
+  );
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--width) - 0.5px), #000 calc(100% - var(--width)));
+}
+
+.badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
+  stroke-width: 3.5;
+}
+
+.badge.triangle-alert {
+  background: var(--problem);
+  stroke-width: 2.5;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The key that picks it, on the side away from the middle. */
+.key {
+  position: absolute;
+  left: calc(50% + var(--x) * 38px - 8px);
+  top: calc(50% + var(--y) * 38px - 8px);
+  width: 16px;
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+}
+
+.on .key {
+  color: var(--text);
+}
+
+/* ── The middle ── */
+
+.middle {
+  --size: 88px;
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px rgb(0 0 0 / 0.4);
+}
+
+.middle.dial {
+  --size: 132px;
+}
+
+.middle .title {
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.middle .icon {
+  position: relative;
+  inset: auto;
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.middle .value {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.middle.dial .title {
+  color: var(--quiet);
+  font-size: 12px;
+}
+
+.middle .scale {
+  --width: 5px;
+  inset: 6px;
+}
+
+.way-out {
+  width: 20px;
+  height: 20px;
+  color: var(--quiet);
+}
+
+.middle.on .way-out {
+  color: var(--text);
+}
+
+/* An arc around the middle, on the side the pointer is towards. */
+.pointer {
+  position: absolute;
+  inset: -52px;
+  border-radius: 50%;
+  opacity: 0;
+  background: conic-gradient(from -22deg, var(--accent) 44deg, transparent 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  transform: rotate(var(--turn, 0deg));
+  transition: transform 140ms var(--ease), opacity 100ms ease;
+}
+
+.aimed .pointer {
+  opacity: 1;
+}
+
+.ring:has(.middle.dial) .pointer {
+  opacity: 0;
+}
+
+/* What is wrong with it. */
+.note {
+  position: absolute;
+  top: calc(var(--distance) + var(--slot) / 2 + 26px);
+  width: max-content;
+  max-width: 300px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--problem);
+  font-weight: 500;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .disc,
+  .pointer {
+    transition: none;
+  }
+}
+
+/* Windows' contrast themes drop every background: outlines keep the parts apart. */
+@media (forced-colors: active) {
+  .disc,
+  .middle,
+  .note {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .on .disc {
+    outline: 4px solid Highlight;
+  }
+}

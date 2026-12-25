@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The menu's page only hears what the plugin tells it",
+  "windows": ["ring"],
+  "permissions": ["core:event:allow-listen"]
+}
