@@ -84,6 +84,14 @@ pub fn show(win: &WebviewWindow, side: &mut Side, focus: bool) {
     }
     let _ = win.set_focusable(true);
     take_focus(hwnd, below);
+    // Windows can still be between two windows here, so ask a little later whether it worked.
+    let open = side.below.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        if open.load(Ordering::SeqCst) != 0 && front() != hwnd {
+            crate::log("Windows did not give the menu the focus: a game may keep the mouse");
+        }
+    });
 }
 
 pub fn hide(win: &WebviewWindow, side: &mut Side, refocus: bool) {
@@ -123,9 +131,6 @@ fn take_focus(hwnd: isize, below: isize) {
             SetForegroundWindow(hwnd as HWND);
             AttachThreadInput(me, other, 0);
         }
-    }
-    if front() != hwnd {
-        crate::log("Windows did not give the menu the focus: a game may keep the mouse");
     }
 }
 
