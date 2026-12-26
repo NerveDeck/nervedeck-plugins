@@ -43,7 +43,8 @@ jobs:
       - name: No credentials baked in at build time
         run: scripts/check_no_baked_credentials.sh
       - run: cargo test --workspace
-      - run: node --test radial/web-test/
+      # The files, not the folder: Node 22 and 24 take none.
+      - run: node --test radial/web-test/*.test.mjs
       # Run natively, not in the cargo-deny container: the SDK is a path dependency outside this checkout.
       - uses: taiki-e/install-action@v2
         with:

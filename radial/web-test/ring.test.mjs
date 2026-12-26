@@ -1,4 +1,4 @@
-// The ring's rules: `node --test radial/web-test/` (outside web/, which is built into the program).
+// The ring's rules: `node --test radial/web-test/*.test.mjs` (outside web/, which is built into the program).
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Aim, DISTANCE, MIDDLE, Notches, REACH, SLOTS, direction, fraction, steps, towards } from "../web/ring.js";
