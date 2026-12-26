@@ -18,7 +18,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::Area;
-use crate::session::Msg;
+use crate::session::{Msg, Place};
 
 pub const GROWS: bool = false;
 
@@ -62,14 +62,14 @@ pub fn destroy(win: &WebviewWindow) {
     let _ = win.destroy();
 }
 
-pub fn place(win: &WebviewWindow, side: &mut Side) -> (f64, f64) {
+pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     let at = cursor();
     let area = work_area(at);
     side.area = Some(area);
     if let Some(hwnd) = handle(win) {
         put(hwnd, area);
     }
-    area.fraction(at)
+    area.place(at)
 }
 
 pub fn show(win: &WebviewWindow, side: &mut Side, focus: bool) {

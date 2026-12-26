@@ -31,6 +31,23 @@ test("nothing is picked before the pointer has moved", () => {
   assert.equal(aim.slot, 6);
 });
 
+test("a quick pointer is on a slot before the page hears of it", () => {
+  const aim = new Aim();
+  aim.settle();
+  aim.start(0, 0);
+  assert.equal(aim.move(79, -79), true, "the first that is heard");
+  assert.equal(aim.slot, 1);
+
+  // Beside the ring, which was moved away from the corner: it did not move.
+  const corner = new Aim(true);
+  corner.start(159, -159);
+  assert.equal(corner.move(159, -159), false);
+  assert.deepEqual([corner.slot, corner.inMiddle], [null, false]);
+  corner.settle();
+  corner.move(155, -158);
+  assert.equal(corner.slot, null, "nor since a folder opened");
+});
+
 test("the middle and the outside are no slots", () => {
   const aim = new Aim();
   aim.move(0, 0);

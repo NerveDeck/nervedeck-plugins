@@ -10,7 +10,7 @@ use std::time::Duration;
 use serde_json::Value;
 use tauri::{AppHandle, Emitter, EventTarget, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
-use crate::session::{Msg, Screen};
+use crate::session::{Msg, Place, Screen};
 
 #[cfg(target_os = "linux")]
 #[path = "linux.rs"]
@@ -38,13 +38,26 @@ struct Area {
 }
 
 impl Area {
-    /// Where `at` is in it (0 to 1); a pointer that is outside counts as the middle (an X pointer can be
-    /// out of date).
-    fn fraction(&self, (x, y): (f64, f64)) -> (f64, f64) {
+    /// Where `at` is in it (0 to 1), if it is.
+    fn within(&self, (x, y): (f64, f64)) -> Option<(f64, f64)> {
         let (fx, fy) = ((x - self.x) / self.w, (y - self.y) / self.h);
-        if (0.0..=1.0).contains(&fx) && (0.0..=1.0).contains(&fy) { (fx, fy) } else { (0.5, 0.5) }
+        ((0.0..=1.0).contains(&fx) && (0.0..=1.0).contains(&fy)).then_some((fx, fy))
+    }
+
+    /// The same; a pointer that is outside (on a panel) counts as the middle.
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
+    fn fraction(&self, at: (f64, f64)) -> (f64, f64) {
+        self.within(at).unwrap_or(MIDDLE)
+    }
+
+    /// The menu opens at the pointer, which is at `at`.
+    fn place(&self, at: (f64, f64)) -> Place {
+        let within = self.within(at);
+        Place { at: within.unwrap_or(MIDDLE), known: within.is_some(), stale: None }
     }
 }
+
+const MIDDLE: (f64, f64) = (0.5, 0.5);
 
 pub struct Overlay {
     app: AppHandle,
@@ -113,8 +126,8 @@ impl Screen for Overlay {
         Ok(())
     }
 
-    fn place(&mut self) -> (f64, f64) {
-        self.window().map_or((0.5, 0.5), |win| sys::place(&win, &mut self.sys))
+    fn place(&mut self) -> Place {
+        self.window().map_or(Place { at: MIDDLE, known: false, stale: None }, |win| sys::place(&win, &mut self.sys))
     }
 
     fn show(&mut self) {
@@ -153,6 +166,8 @@ mod tests {
     fn the_pointer_is_a_part_of_the_display_it_is_on() {
         let second = Area { x: 2560.0, y: 360.0, w: 1920.0, h: 1040.0 };
         assert_eq!(second.fraction((2560.0 + 480.0, 360.0 + 520.0)), (0.25, 0.5));
-        assert_eq!(second.fraction((100.0, 400.0)), (0.5, 0.5));
+        assert_eq!(second.fraction((100.0, 400.0)), MIDDLE);
+        assert_eq!(second.place((2560.0, 360.0)), Place { at: (0.0, 0.0), known: true, stale: None });
+        assert_eq!(second.place((100.0, 400.0)), Place { at: MIDDLE, known: false, stale: None });
     }
 }

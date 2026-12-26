@@ -17,7 +17,7 @@ use nervedeck_sdk::os::{pointer as os_pointer, window as os_window};
 use tauri::{AppHandle, Manager, Wry, WebviewWindow, WebviewWindowBuilder};
 
 use super::{on_main, Area};
-use crate::session::Msg;
+use crate::session::{Msg, Place};
 
 /// WebKitGTK gives memory back only when the system runs short of it: its process grew from 150 to 250 MB
 /// in 180 openings.
@@ -90,22 +90,27 @@ pub fn destroy(win: &WebviewWindow) {
     }
 }
 
-pub fn place(win: &WebviewWindow, side: &mut Side) -> (f64, f64) {
+pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     let app = win.app_handle();
     // Both ask the compositor, which takes a moment.
     let (front, mut at) = std::thread::scope(|s| {
         let front = s.spawn(os_window::foreground);
-        let at = pointer_now(app);
+        let at = pointer_now();
         (front.join().ok().flatten(), at)
     });
-    if front.is_some_and(|f| f.state.fullscreen) && take_focus(app, side, at) {
+    // X only knows it while it is over an X window, and otherwise says where it last was over one.
+    let in_x = || app.cursor_position().ok().map(|p| (p.x, p.y));
+    if front.is_some_and(|f| f.state.fullscreen) && take_focus(app, side, at.or_else(in_x).unwrap_or_default()) {
         // A game puts the pointer somewhere else as it lets go of it: the menu opens where it ends up.
-        at = pointer_now(app);
+        at = pointer_now();
     }
-    let area = work_area(app, at);
+    let x = in_x();
+    let guess = at.or(x).unwrap_or_default();
+    let area = work_area(app, guess);
     let _ = win.set_size(tauri::PhysicalSize::new(area.w as u32, area.h as u32));
     let _ = win.set_position(tauri::PhysicalPosition::new(area.x as i32, area.y as i32));
-    area.fraction(at)
+    let place = area.place(guess);
+    Place { known: place.known && at.is_some(), stale: x.filter(|x| at != Some(*x)).and_then(|x| area.within(x)), ..place }
 }
 
 pub fn show(win: &WebviewWindow, _: &mut Side, _: bool) {
@@ -135,10 +140,9 @@ pub fn pointer(_: &Side) -> Option<(f64, f64)> {
     None
 }
 
-/// The pointer, in pixels of the X screen.
-fn pointer_now(app: &AppHandle) -> (f64, f64) {
-    // X only knows it while it is over an X window.
-    os_pointer::position().ok().or_else(|| app.cursor_position().ok().map(|p| (p.x, p.y))).unwrap_or_default()
+/// The pointer, in pixels of the X screen, if the desktop says where it is.
+fn pointer_now() -> Option<(f64, f64)> {
+    os_pointer::position().ok()
 }
 
 fn work_area(app: &AppHandle, (x, y): (f64, f64)) -> Area {

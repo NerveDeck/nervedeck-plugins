@@ -17,7 +17,7 @@ use serde_json::json;
 use tauri::{AppHandle, Emitter, EventTarget, Manager, Wry, WebviewWindow, WebviewWindowBuilder};
 
 use super::{on_main, Area, EVENT, LABEL};
-use crate::session::Msg;
+use crate::session::{Msg, Place};
 
 pub const GROWS: bool = false;
 
@@ -92,13 +92,13 @@ pub fn destroy(win: &WebviewWindow) {
     let _ = win.destroy();
 }
 
-pub fn place(win: &WebviewWindow, side: &mut Side) -> (f64, f64) {
+pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     let (area, at) = on_main(win.app_handle(), screen_under_pointer).flatten().unwrap_or((Area { x: 0.0, y: 0.0, w: 1440.0, h: 900.0 }, (720.0, 450.0)));
     side.area = Some(area);
     // The size first: a window grows from its bottom left corner here.
     let _ = win.set_size(tauri::LogicalSize::new(area.w, area.h));
     let _ = win.set_position(tauri::LogicalPosition::new(area.x, area.y));
-    area.fraction(at)
+    area.place(at)
 }
 
 pub fn show(win: &WebviewWindow, side: &mut Side, follow: bool) {

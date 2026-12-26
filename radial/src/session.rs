@@ -70,14 +70,25 @@ pub trait Host {
     fn log(&self, text: &str);
 }
 
+/// Where the menu opens on its display, as parts of it (0 to 1).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Place {
+    /// The pointer, or the middle where nobody knows it.
+    pub at: (f64, f64),
+    /// The pointer really is there: from there on, every movement is the user's.
+    pub known: bool,
+    /// A place the page may hear of first, although the pointer is not there.
+    pub stale: Option<(f64, f64)>,
+}
+
 /// The menu's window, which covers the work area of one display.
 pub trait Screen {
     /// Its page grows with every opening, so it is made anew now and then.
     const GROWS: bool;
     /// Make the window and its page (again). The page says [`Said::Ready`].
     fn build(&mut self) -> Result<(), String>;
-    /// Put it on the display the pointer is on, nothing shown yet. Returns where on it the pointer is (0 to 1).
-    fn place(&mut self) -> (f64, f64);
+    /// Put it on the display the pointer is on, nothing shown yet.
+    fn place(&mut self) -> Place;
     /// Show it. Clicks still go through to the window below.
     fn show(&mut self);
     /// The page has drawn: clicks are the menu's.
@@ -268,8 +279,8 @@ impl<H: Host, S: Screen> Session<H, S> {
         let (session, since) = (summon.session, Instant::now());
         // NerveDeck closes one before it opens the next; never two at once.
         self.end(true);
-        let pointer = self.screen.place();
-        let view = match self.ask_open(session, Some(pointer)) {
+        let place = self.screen.place();
+        let view = match self.ask_open(session, Some(place.at)) {
             Ok(view) => view,
             Err(e) => {
                 self.host.log(&format!("not opened: {e}"));
@@ -280,7 +291,7 @@ impl<H: Host, S: Screen> Session<H, S> {
         self.keys.clear();
         self.open = Some(Open { session, rev: view["rev"].as_u64().unwrap_or(0), slots: slots(&view), pressed: None, since });
         self.screen.show();
-        self.screen.tell(json!({ "do": "open", "session": session, "hold": summon.hold, "at": pointer, "view": view }));
+        self.screen.tell(json!({ "do": "open", "session": session, "hold": summon.hold, "at": place.at, "known": place.known, "stale": place.stale, "view": view }));
         self.owed.drawn = true;
         self.owe();
     }
@@ -548,9 +559,9 @@ mod tests {
             self.did.borrow_mut().push("build".into());
             Ok(())
         }
-        fn place(&mut self) -> (f64, f64) {
+        fn place(&mut self) -> Place {
             self.did.borrow_mut().push("place".into());
-            (0.25, 0.5)
+            Place { at: (0.25, 0.5), known: true, stale: Some((0.5, 0.75)) }
         }
         fn show(&mut self) {
             self.did.borrow_mut().push("show".into());
@@ -617,7 +628,7 @@ mod tests {
         m.answer(view(3, &RING));
         m.event("summon", json!({ "session": 7, "hold": hold }));
         assert_eq!(m.did(), ["place", "open 7", "show"]);
-        assert_eq!(m.told(), [json!({ "do": "open", "session": 7, "hold": hold, "at": [0.25, 0.5], "view": view(3, &RING) })]);
+        assert_eq!(m.told(), [json!({ "do": "open", "session": 7, "hold": hold, "at": [0.25, 0.5], "known": true, "stale": [0.5, 0.75], "view": view(3, &RING) })]);
         assert!(m.due.is_some(), "the page has to draw it");
         m.on(Msg::Page(Said::Drawn { session: 7 }));
         assert_eq!(m.did(), ["clicks"], "only once there is something to click on");

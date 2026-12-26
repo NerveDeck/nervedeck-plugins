@@ -28,6 +28,8 @@ export function towards(dx, dy) {
 
 /// Follows the pointer. What it is on is `on`: a slot's number, "middle", "outside", or null for as long
 /// as it has not moved since the ring came up under it (so a folder that opens does not pick right away).
+/// The first the page hears of a quick pointer can be that it is on a slot already: where it was as the ring
+/// came up is told to `start`.
 export class Aim {
   /// `held`: the shortcut is down, and then the direction counts at any distance.
   constructor(held = false) {
@@ -39,6 +41,12 @@ export class Aim {
   settle() {
     this.from = this.at;
     this.on = null;
+  }
+
+  /// The pointer was at (x, y) as the ring came up. Before the first `move`.
+  start(x, y) {
+    this.at ??= { x, y };
+    this.from ??= this.at;
   }
 
   /// The pointer is at (x, y) now. True when it is on something else than before.

@@ -37,7 +37,8 @@ const note = el("div", "note", ring);
 
 // ── What is on the screen ───────────────────────────────────────────────────
 
-/// The opening: { session, tiles, page }, or null.
+/// The opening: { session, tiles, page, start, stale }, or null. `start` is where the pointer was as it was
+/// summoned, until the pointer is heard of; `stale` is where it is not (both as parts of the window).
 let open = null;
 let aim = new Aim();
 const notches = new Notches();
@@ -167,9 +168,9 @@ function drawView(view) {
 // ── What the plugin tells ───────────────────────────────────────────────────
 
 const told = {
-  open({ session, hold, at: [x, y], view }) {
+  open({ session, hold, at: [x, y], known, stale, view }) {
     told.close();
-    open = { session };
+    open = { session, start: known ? [x, y] : null, stale };
     aim = new Aim(hold);
     ring.style.setProperty("--at-x", `${x * 100}%`);
     ring.style.setProperty("--at-y", `${y * 100}%`);
@@ -229,17 +230,31 @@ const told = {
 function move(x, y) {
   if (!open) return;
   const box = ring.getBoundingClientRect();
+  if (open.start) {
+    // Not as it opened: the window may not have had its size yet.
+    aim.start(open.start[0] * innerWidth - box.x, open.start[1] * innerHeight - box.y);
+    open.start = null;
+  }
   if (aim.move(x - box.x, y - box.y)) {
     notches.part = 0;
     drawMiddle();
   }
 }
 
+/// XWayland does not know where the pointer went over other windows. As the menu comes up under it, it first
+/// says the last place it knows: that is no movement. (A button is only ever pressed where the pointer is.)
+function outdated(x, y) {
+  if (!open?.stale) return false;
+  if (Math.abs(x - open.stale[0] * innerWidth) < 1 && Math.abs(y - open.stale[1] * innerHeight) < 1) return true;
+  open.stale = null;
+  return false;
+}
+
 /// A dial's own number, while the pointer is towards one.
 const dialAt = () => (open && aim.slot !== null && open.tiles[aim.slot].kind === "dial" ? aim.slot : null);
 
 // Everything is done when a button is let go of: the app below would get the rest of a click that closes.
-addEventListener("pointermove", (e) => move(e.clientX, e.clientY));
+addEventListener("pointermove", (e) => outdated(e.clientX, e.clientY) || move(e.clientX, e.clientY));
 addEventListener("pointerdown", (e) => {
   move(e.clientX, e.clientY);
   if (e.button === 0) clicking = true;
