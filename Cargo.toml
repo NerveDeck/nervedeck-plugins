@@ -1,11 +1,13 @@
 [workspace]
 resolver = "2"
-members = ["web-requests", "ytmusic", "youtube", "streamerbot", "streamlabs", "vlc", "sd-devices", "radial", "coding-agents", "daw-mackie", "midi", "voicemeeter", "soundboard", "slides", "apple-music", "clocks", "docker", "elgato-lights", "files", "finance", "game-launcher", "govee", "hardware-monitor", "hue", "lifx", "linux-tools", "nanoleaf", "neovim", "now-playing", "obs", "openrgb", "speedtest", "text-to-speech", "toolbox", "usb-camera", "weather", "wled", "common/keys", "common/kit"]
+members = ["web-requests", "ytmusic", "youtube", "streamerbot", "streamlabs", "vlc", "sd-devices", "radial", "coding-agents", "daw-mackie", "midi", "voicemeeter", "soundboard", "slides", "apple-music", "clocks", "docker", "elgato-lights", "files", "finance", "game-launcher", "govee", "hardware-monitor", "hue", "lifx", "linux-tools", "nanoleaf", "neovim", "now-playing", "obs", "openrgb", "speedtest", "text-to-speech", "toolbox", "usb-camera", "weather", "wled", "common/keys", "common/kit", "common/pi-check"]
 
 [workspace.dependencies]
 sha2 = "0.10"
 tungstenite = { version = "0.24", default-features = false, features = ["handshake"] }
 nervedeck-sdk = { path = "../nervedeck-sdk" }
+# How the host reads a settings page (common/pi-check).
+nervedeck-pi = { path = "../nervedeck-sdk/nervedeck-pi" }
 plugin-kit = { path = "common/kit" }
 plugin-keys = { path = "common/keys" }
 base64 = "0.22"
