@@ -133,6 +133,8 @@ pub fn make(window: &gtk::Window) {
         (api.set_exclusive_zone)(w, -1);
         (api.set_keyboard_mode)(w, NO_KEYBOARD);
     }
+    // One that can't be resized keeps the size of the first display it was on.
+    window.set_resizable(true);
     window.realize();
 }
 
@@ -144,6 +146,9 @@ pub fn place(window: &gtk::Window, at: Option<(f64, f64)>) -> Option<Area> {
     // SAFETY: a live window and monitor, on the main thread.
     unsafe { (api.set_monitor)(window.to_glib_none().0, monitor.to_glib_none().0) };
     let g = monitor.geometry();
+    // The page is as large as this display from its first frame on.
+    window.set_size_request(g.width(), g.height());
+    window.resize(g.width(), g.height());
     Some(Area { x: g.x().into(), y: g.y().into(), w: g.width().into(), h: g.height().into() })
 }
 

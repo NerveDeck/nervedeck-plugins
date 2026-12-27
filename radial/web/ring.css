@@ -249,10 +249,6 @@ svg {
   box-shadow: inset 0 0 0 1px var(--line), 0 4px 14px rgb(0 0 0 / 0.4);
 }
 
-.middle.dial {
-  --size: 132px;
-}
-
 .middle .title {
   max-width: calc(100% - 12px);
   overflow: hidden;
@@ -268,19 +264,31 @@ svg {
   flex: none;
 }
 
+/* A dial has its number and its name too, in a middle of the same size. */
+.middle.dial {
+  padding-bottom: 8px;
+}
+
+.middle.dial .icon {
+  width: 22px;
+  height: 22px;
+}
+
 .middle .value {
-  font-size: 22px;
+  font-size: 18px;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
 
 .middle.dial .title {
+  max-width: calc(100% - 30px);
   color: var(--quiet);
-  font-size: 12px;
+  font-size: 10px;
 }
 
 .middle .scale {
-  --width: 5px;
-  inset: 6px;
+  --width: 4px;
+  inset: 4px;
 }
 
 .way-out {
@@ -307,10 +315,6 @@ svg {
 
 .aimed .pointer {
   opacity: 1;
-}
-
-.ring:has(.middle.dial) .pointer {
-  opacity: 0;
 }
 
 /* What is wrong with it. */
