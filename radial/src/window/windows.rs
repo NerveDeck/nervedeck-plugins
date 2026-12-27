@@ -72,6 +72,10 @@ pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     area.place(at)
 }
 
+pub fn clicks(win: &WebviewWindow, take: bool) {
+    let _ = win.set_ignore_cursor_events(!take);
+}
+
 pub fn show(win: &WebviewWindow, side: &mut Side, focus: bool) {
     if !focus {
         let _ = win.show();

@@ -168,10 +168,10 @@ function drawView(view) {
 // ── What the plugin tells ───────────────────────────────────────────────────
 
 const told = {
-  open({ session, hold, at: [x, y], known, stale, view }) {
+  open({ session, at: [x, y], known, stale, view }) {
     told.close();
     open = { session, start: known ? [x, y] : null, stale };
-    aim = new Aim(hold);
+    aim = new Aim();
     ring.style.setProperty("--at-x", `${x * 100}%`);
     ring.style.setProperty("--at-y", `${y * 100}%`);
     menu.hidden = false;
@@ -205,8 +205,6 @@ const told = {
     if (!open) return;
     if (at) told.pointer({ at });
     const place = aim.slot;
-    // It may stay open now (a folder), and then it is like any other.
-    aim.held = false;
     say("release", { place });
   },
   close() {
@@ -277,7 +275,7 @@ addEventListener("pointerup", (e) => {
     menu.classList.remove("down");
     if (aim.slot !== null) say("pick", { place: aim.slot });
     else if (aim.inMiddle && open.back) say("pick", { place: 0 });
-    else if (aim.inMiddle || aim.on === "outside") say("leave");
+    else if (aim.inMiddle) say("leave");
   }
 });
 addEventListener("wheel", (e) => {

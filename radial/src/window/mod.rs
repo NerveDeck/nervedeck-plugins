@@ -119,7 +119,7 @@ impl Screen for Overlay {
             .position(-20000.0, -20000.0);
         let win = sys::builder(builder, &self.app).build().map_err(|e| e.to_string())?;
         sys::made(&win, &mut self.sys, self.messages.clone());
-        let _ = win.set_ignore_cursor_events(true);
+        sys::clicks(&win, false);
         // On the screen, but far off it, until the page is ready: it then draws its first ring as fast as
         // the later ones.
         sys::show(&win, &mut self.sys, false);
@@ -138,7 +138,7 @@ impl Screen for Overlay {
 
     fn take_clicks(&mut self) {
         if let Some(win) = self.window() {
-            let _ = win.set_ignore_cursor_events(false);
+            sys::clicks(&win, true);
         }
     }
 
@@ -148,7 +148,7 @@ impl Screen for Overlay {
 
     fn hide(&mut self, refocus: bool) {
         if let Some(win) = self.window() {
-            let _ = win.set_ignore_cursor_events(true);
+            sys::clicks(&win, false);
             sys::hide(&win, &mut self.sys, refocus);
         }
     }

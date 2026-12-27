@@ -3,6 +3,10 @@
 //! looks after it, so it appears exactly where it is put, has no frame and no taskbar entry, and never
 //! gets the focus. The pointer reaches it like any other.
 //!
+//! **Hyprland** gives such a window neither the pointer's place nor, reliably, its movement and clicks. There
+//! the page is a Wayland layer-shell surface over the whole display instead ([`layer`]): over everything,
+//! never focused, with the pointer like any other surface, and Hyprland says where the pointer is.
+//!
 //! A game that has captured the mouse keeps it for as long as its window has the focus. Over a full-screen
 //! app a second, invisible window therefore takes the focus ([`take_focus`]); hiding that one hands it back.
 
@@ -17,6 +21,9 @@ use nervedeck_sdk::os::{pointer as os_pointer, window as os_window};
 use tauri::{AppHandle, Manager, Wry, WebviewWindow, WebviewWindowBuilder};
 
 use super::{on_main, Area};
+
+#[path = "layer.rs"]
+mod layer;
 use crate::session::{Msg, Place};
 
 /// WebKitGTK gives memory back only when the system runs short of it: its process grew from 150 to 250 MB
@@ -32,16 +39,19 @@ pub struct Side {
 /// Called first thing in `main`: GTK and WebKit read these once, and they may only be set while there is
 /// one thread. The plugin starts no programs, so nothing else inherits them.
 pub fn prepare_environment() {
-    if std::env::var_os("DISPLAY").is_none() {
-        eprintln!("The Radial Menu needs X11 or XWayland: DISPLAY is not set");
-        std::process::exit(1);
-    }
     let set = |name: &str, value: &str| {
         // SAFETY: nothing else runs yet.
         unsafe { std::env::set_var(name, value) }
     };
-    set("GDK_BACKEND", "x11");
     let unset = |name: &str| std::env::var_os(name).is_none();
+    if layer::prepare() {
+        set("GDK_BACKEND", "wayland");
+    } else if unset("DISPLAY") {
+        eprintln!("The Radial Menu needs X11 or XWayland: DISPLAY is not set");
+        std::process::exit(1);
+    } else {
+        set("GDK_BACKEND", "x11");
+    }
     // glibc gives every thread memory of its own and keeps what it frees. The page's process has 25 threads
     // and grew by 4 MB per opening, by 1.5 MB with two of these.
     if unset("MALLOC_ARENA_MAX") {
@@ -62,6 +72,14 @@ pub fn builder<'a>(b: WebviewWindowBuilder<'a, Wry, AppHandle>, _: &AppHandle) -
 
 pub fn made(win: &WebviewWindow, side: &mut Side, messages: Sender<Msg>) {
     let (w, app, took) = (win.clone(), win.app_handle().clone(), side.took.clone());
+    if layer::active() {
+        on_main(&app, move || {
+            if let Ok(g) = w.gtk_window() {
+                layer::make(g.upcast_ref());
+            }
+        });
+        return;
+    }
     on_main(&app, move || {
         make_catcher(took, messages);
         let Ok(g) = w.gtk_window() else { return };
@@ -92,6 +110,14 @@ pub fn destroy(win: &WebviewWindow) {
 
 pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     let app = win.app_handle();
+    if layer::active() {
+        let (at, w) = (pointer_now(), win.clone());
+        let found = on_main(app, move || w.gtk_window().ok().and_then(|g| layer::place(g.upcast_ref(), at))).flatten();
+        return found.map_or(Place { at: super::MIDDLE, known: false, stale: None }, |area| match at {
+            Some(at) => area.place(at),
+            None => Place { at: super::MIDDLE, known: false, stale: None },
+        });
+    }
     // Both ask the compositor, which takes a moment.
     let (front, mut at) = std::thread::scope(|s| {
         let front = s.spawn(os_window::foreground);
@@ -113,8 +139,25 @@ pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     Place { known: place.known && at.is_some(), stale: x.filter(|x| at != Some(*x)).and_then(|x| area.within(x)), ..place }
 }
 
+/// Whether clicks and the pointer are the menu's, or go through to what is below.
+pub fn clicks(win: &WebviewWindow, take: bool) {
+    if !layer::active() {
+        let _ = win.set_ignore_cursor_events(!take);
+        return;
+    }
+    let w = win.clone();
+    let _ = win.run_on_main_thread(move || {
+        if let Ok(g) = w.gtk_window() {
+            layer::clicks(g.upcast_ref(), take);
+        }
+    });
+}
+
 pub fn show(win: &WebviewWindow, _: &mut Side, _: bool) {
     let _ = win.show();
+    if layer::active() {
+        return;
+    }
     let w = win.clone();
     let _ = win.run_on_main_thread(move || {
         // Nobody else raises a window like this one.

@@ -1,7 +1,7 @@
 // The ring's rules: `node --test radial/web-test/*.test.mjs` (outside web/, which is built into the program).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Aim, DISTANCE, MIDDLE, Notches, REACH, SLOTS, direction, fraction, steps, towards } from "../web/ring.js";
+import { Aim, DISTANCE, MIDDLE, Notches, SLOTS, direction, fraction, steps, towards } from "../web/ring.js";
 
 test("a slot is where it is drawn", () => {
   for (let i = 0; i < SLOTS; i++) {
@@ -39,7 +39,7 @@ test("a quick pointer is on a slot before the page hears of it", () => {
   assert.equal(aim.slot, 1);
 
   // Beside the ring, which was moved away from the corner: it did not move.
-  const corner = new Aim(true);
+  const corner = new Aim();
   corner.start(159, -159);
   assert.equal(corner.move(159, -159), false);
   assert.deepEqual([corner.slot, corner.inMiddle], [null, false]);
@@ -48,7 +48,7 @@ test("a quick pointer is on a slot before the page hears of it", () => {
   assert.equal(corner.slot, null, "nor since a folder opened");
 });
 
-test("the middle and the outside are no slots", () => {
+test("outside the middle only the direction counts", () => {
   const aim = new Aim();
   aim.move(0, 0);
   assert.deepEqual([aim.on, aim.inMiddle], [null, true]);
@@ -56,11 +56,8 @@ test("the middle and the outside are no slots", () => {
   assert.equal(aim.on, "middle");
   aim.move(0, MIDDLE + 1);
   assert.equal(aim.slot, 4);
-  aim.move(0, REACH + 1);
-  assert.deepEqual([aim.on, aim.slot], ["outside", null]);
-  aim.held = true;
-  aim.move(0, 900);
-  assert.equal(aim.slot, 4, "with the shortcut held, only the direction counts");
+  aim.move(0, 2000);
+  assert.equal(aim.slot, 4, "however far");
 });
 
 test("a wheel's notches, whole and in parts", () => {

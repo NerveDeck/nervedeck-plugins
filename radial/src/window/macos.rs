@@ -101,6 +101,10 @@ pub fn place(win: &WebviewWindow, side: &mut Side) -> Place {
     area.place(at)
 }
 
+pub fn clicks(win: &WebviewWindow, take: bool) {
+    let _ = win.set_ignore_cursor_events(!take);
+}
+
 pub fn show(win: &WebviewWindow, side: &mut Side, follow: bool) {
     if let Some(ptr) = handle(win) {
         on_main(win.app_handle(), move || unsafe {

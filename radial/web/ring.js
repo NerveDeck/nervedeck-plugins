@@ -7,9 +7,6 @@ export const DISTANCE = 112;
 export const SLOT_SIZE = 52;
 /// Closer than this the pointer is on the middle, which is no slot.
 export const MIDDLE = 46;
-/// Further than this it has left the menu: a click there closes it. Much further than the slots, so a quick
-/// move in their direction is enough.
-export const REACH = 240;
 /// The room the ring needs to every side of the window.
 export const ROOM = DISTANCE + SLOT_SIZE / 2 + 26;
 /// How far the pointer has to move before it is towards anything.
@@ -26,14 +23,12 @@ export function towards(dx, dy) {
   return (Math.round((Math.atan2(dx, -dy) * SLOTS) / (2 * Math.PI)) + SLOTS) % SLOTS;
 }
 
-/// Follows the pointer. What it is on is `on`: a slot's number, "middle", "outside", or null for as long
+/// Follows the pointer. What it is on is `on`: a slot's number, "middle", or null for as long
 /// as it has not moved since the ring came up under it (so a folder that opens does not pick right away).
 /// The first the page hears of a quick pointer can be that it is on a slot already: where it was as the ring
-/// came up is told to `start`.
+/// came up is told to `start`. Outside the middle only the direction counts, however far.
 export class Aim {
-  /// `held`: the shortcut is down, and then the direction counts at any distance.
-  constructor(held = false) {
-    this.held = held;
+  constructor() {
     this.settle();
   }
 
@@ -55,8 +50,7 @@ export class Aim {
     this.from ??= this.at;
     const before = this.on;
     if (this.on === null && Math.hypot(x - this.from.x, y - this.from.y) < STILL) return false;
-    const distance = Math.hypot(x, y);
-    this.on = distance < MIDDLE ? "middle" : distance > REACH && !this.held ? "outside" : towards(x, y);
+    this.on = Math.hypot(x, y) < MIDDLE ? "middle" : towards(x, y);
     return this.on !== before;
   }
 

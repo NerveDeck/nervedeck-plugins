@@ -17,6 +17,7 @@ tauri = { version = "=2.11.5", features = ["custom-protocol", "macos-private-api
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.18"
+libc = "0.2"
 gdkx11 = "0.18"
 webkit2gtk = "2.0"
 
