@@ -13,6 +13,22 @@ CODE_PATHS = {
 }
 
 
+def bundle(beside):
+    """Put the libraries of <plugin>/bundle-linux.txt beside the program, which falls back to them. A release
+    takes them from the build machine (target/lib-linux/), a local package from this system."""
+    listed = f"{name}/bundle-linux.txt"
+    if not os.path.isfile(listed):
+        return
+    with open(listed) as f:
+        libraries = f.read().split()
+    for library in libraries:
+        places = ("target/lib-linux", "/usr/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib")
+        found = next((p for p in (os.path.join(d, library) for d in places) if os.path.isfile(p)), None)
+        if not found:
+            sys.exit(f"{name}: {library} is to be packaged, and isn't on this system")
+        shutil.copy(found, os.path.join(beside, library))
+
+
 def assemble(out, manifest):
     """Write the package folder; returns the platforms it has a binary for."""
     shutil.rmtree(out, ignore_errors=True)
@@ -31,8 +47,10 @@ def assemble(out, manifest):
         shutil.copy(source, dest)
         os.chmod(dest, os.stat(dest).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         have.append(plat)
+        if plat == "linux":
+            bundle(os.path.dirname(dest))
     # The plugin's own folders, and the settings-page script and style every plugin shares.
-    for folder in ("icons", "ui", "layouts"):
+    for folder in ("icons", "ui", "layouts", "licenses"):
         if os.path.isdir(f"{name}/{folder}"):
             shutil.copytree(f"{name}/{folder}", os.path.join(out, folder))
     if os.path.isdir(os.path.join(out, "ui")):

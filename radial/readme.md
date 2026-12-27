@@ -19,6 +19,6 @@ NerveDeck profile of the type Radial.
 
 - **Windows**: WebView2, which Windows 11 has and Windows 10 gets with its updates.
 - **Linux**: WebKitGTK 4.1 (`libwebkit2gtk-4.1-0` on Debian and Ubuntu, `webkit2gtk-4.1` on Arch and Fedora), and X11
-  or XWayland. On Hyprland also `gtk-layer-shell`, without which the menu takes no input. On KDE Plasma, GNOME with NerveDeck's extension, and Hyprland it opens at the pointer; elsewhere on
+  or XWayland. On Hyprland it uses `gtk-layer-shell`: the system's, else the copy in the package. On KDE Plasma, GNOME with NerveDeck's extension, and Hyprland it opens at the pointer; elsewhere on
   Wayland it may open in the middle of the screen.
 - **macOS** 13 or later.
