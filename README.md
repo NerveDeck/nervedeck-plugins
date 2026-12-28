@@ -32,6 +32,13 @@ secrets in the OS credential store. Nothing is baked in at build time; CI fails 
   Voicemod runs on Windows and macOS only, where Voicemod's own Stream Deck plugin works in NerveDeck:
   install it from a file.
 
+## Support
+
+If NerveDeck helps you, you can buy me a coffee on Ko-fi or sponsor the work on GitHub.
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
+
 ## License
 
 GNU AGPL 3.0 or later, see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Contributions go under the
