@@ -1,5 +1,13 @@
 # NerveDeck plugins
 
+[![CI](https://github.com/NerveDeck/nervedeck-plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/NerveDeck/nervedeck-plugins/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/NerveDeck/nervedeck-plugins?display_name=tag)](https://github.com/NerveDeck/nervedeck-plugins/releases)
+[![Downloads](https://img.shields.io/github/downloads/NerveDeck/nervedeck-plugins/total)](https://github.com/NerveDeck/nervedeck-plugins/releases)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/NerveDeck/nervedeck-plugins?style=flat)](https://github.com/NerveDeck/nervedeck-plugins/stargazers)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
+
 NerveDeck's own plugins, written in Rust with [nervedeck-sdk](https://github.com/NerveDeck/nervedeck-sdk)
 on the Stream Deck plugin contract: keys and dials.
 
@@ -31,13 +39,6 @@ secrets in the OS credential store. Nothing is baked in at build time; CI fails 
 - **Voicemod** (2.0.0 was the last release): it needed a Voicemod client key that only NerveDeck held.
   Voicemod runs on Windows and macOS only, where Voicemod's own Stream Deck plugin works in NerveDeck:
   install it from a file.
-
-## Support
-
-If NerveDeck helps you, you can buy me a coffee on Ko-fi or sponsor the work on GitHub.
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
 
 ## License
 
