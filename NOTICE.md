@@ -1,7 +1,7 @@
 # Notice
 
 NerveDeck plugins
-Copyright (C) 2026 The NerveDeck authors (https://github.com/NerveDeck/nervedeck-plugins)
+Copyright (C) 2026-2027 The NerveDeck authors (https://github.com/NerveDeck/nervedeck-plugins)
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
 General Public License as published by the Free Software Foundation, either version 3 of the License, or (at
